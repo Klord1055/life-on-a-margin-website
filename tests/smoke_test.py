@@ -95,6 +95,13 @@ class SiteSmokeTest(unittest.TestCase):
             self.assertIn(fragment, self.page.links)
         self.assertTrue(READING_SOURCES.issubset(self.page.links))
 
+    def test_backup_guide_is_linked_from_both_editions(self):
+        self.assertIn("save-backups", self.page.ids)
+        self.assertIn("#save-backups", self.page.links)
+        self.assertIn("Import a save into an empty slot", self.html)
+        for path in EDITION_PAGES:
+            self.assertIn("../#save-backups", self.pages[ROOT / path].links)
+
     def test_first_session_walkthrough_is_reachable_from_each_edition(self):
         self.assertIn("first-session", self.page.ids)
         self.assertIn("These steps describe a tested development build", self.html)

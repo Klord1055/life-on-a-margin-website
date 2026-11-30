@@ -131,10 +131,12 @@ h2 { font: 500 clamp(2.2rem, 4.4vw, 4.35rem)/1 var(--serif); letter-spacing: -.0
 .guide-search input::placeholder { color: var(--muted); }
 .guide-search button { background: var(--panel); color: var(--ivory); cursor: pointer; }
 .guide-search-status { color: var(--muted); font-size: .875rem; min-height: 1.55em; margin-top: 7px; }
-.guide-jump { display: inline-block; margin-top: 12px; padding-block: 6px; }
+.guide-links { display: grid; justify-items: start; gap: 2px; margin-top: 12px; }
+.guide-jump { display: inline-block; padding-block: 6px; }
 .guide-session { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(24px, 5vw, 65px); padding: clamp(16px, 3.5vw, 42px); border: 1px solid var(--line); background: var(--midnight); }
-.session-overview h3 { font: 500 clamp(1.75rem, 3.8vw, 3.1rem)/1 var(--serif); margin-bottom: 12px; }
+.session-overview h3 { font: 500 clamp(1.75rem, 3.8vw, 3.1rem)/1 var(--serif); margin-bottom: 12px; text-wrap: balance; }
 .session-overview > p, .session-controls dd, .session-steps p { color: var(--muted); }
+.session-overview > p + p { margin-top: 10px; }
 .session-controls { margin: 20px 0 0; }
 .session-controls > div { padding-block: 10px; border-top: 1px solid var(--line); }
 .session-controls dt, .session-steps h4 { font-weight: 650; }
