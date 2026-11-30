@@ -275,6 +275,22 @@ test("the first-session guide connects release-safe instructions and practice", 
   await expect(page).toHaveURL(/#academy$/);
 });
 
+test("the backup guide is reachable from each edition and explains recovery", async ({ page }) => {
+  for (const path of ["editions/first-trade.html", "editions/life-on-a-margin.html"]) {
+    await page.goto(`./${path}`);
+    const link = page.getByRole("link", { name: "save backup and recovery guide" });
+    await link.focus();
+    await link.press("Enter");
+    await expect(page).toHaveURL(/#save-backups$/);
+    const guide = page.getByRole("region", { name: "Back up and recover a save" });
+    await expect(guide).toBeInViewport();
+    await expect(guide.getByRole("listitem")).toHaveCount(4);
+    await expect(guide.getByText("Import a save into an empty slot", { exact: true })).toBeVisible();
+    await expect(guide.getByText(/Compatibility between released editions still needs testing/)).toBeVisible();
+    expect(await page.locator("html").evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
+  }
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -283,6 +299,8 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("search", { name: "Player guide" })).toBeHidden();
     await expect(page.locator("#guide-results > div").filter({ visible: true })).toHaveCount(3);
     await expect(page.getByRole("region", { name: "Your first session" }).getByRole("listitem")).toHaveCount(4);
+    const backupGuide = page.getByRole("region", { name: "Back up and recover a save" });
+    await expect(backupGuide.getByText(/Clearing site data can remove them/)).toBeVisible();
   });
 
   test("both Chicago district views remain available", async ({ page }) => {

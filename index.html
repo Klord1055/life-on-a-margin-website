@@ -119,7 +119,10 @@
           <h2 id="guide-title">Getting started</h2>
           <p class="guide-status">Both editions are in development.</p>
           <p>Check the <a href="#editions">release status</a> for confirmed browser and download links. The notes here describe the intended experience.</p>
+        <div class="guide-links">
           <a class="guide-jump" href="#first-session">Read the first-session walkthrough</a>
+          <a class="guide-jump" href="#save-backups">Save backup and recovery guide</a>
+        </div>
         </div>
         <div class="guide-topics">
           <form class="guide-search" role="search" aria-label="Player guide" hidden>
@@ -141,7 +144,7 @@
             </div>
             <div>
               <dt>Continue from a save</dt>
-              <dd>The planned demo workflow is to save progress in the browser and export a backup. Transfer instructions, supported versions, controls and system requirements will follow verification.</dd>
+              <dd>Use a browser backup to recover progress or move it into a compatible build. See the <a href="#save-backups">save backup and recovery guide</a> for the development workflow.</dd>
             </div>
           </dl>
         </div>
@@ -176,6 +179,31 @@
             <li>
               <h4>Save and keep a backup</h4>
               <p>Use <strong>Save progress</strong> to record your session and <strong>Export save</strong> to keep a separate copy. To resume, choose the same slot and select <strong>Continue from selected slot</strong>.</p>
+            </li>
+          </ol>
+        </section>
+        <section class="guide-session" id="save-backups" aria-labelledby="save-backups-title">
+          <div class="session-overview">
+            <h3 id="save-backups-title">Back up and recover a save</h3>
+            <p>These steps apply to the development builds. Compatibility between released editions still needs testing.</p>
+            <p>Browser saves stay in the browser profile you used to play. Clearing site data can remove them. Keep a separate backup file.</p>
+          </div>
+          <ol class="session-steps">
+            <li>
+              <h4>Export a backup</h4>
+              <p>While playing, select <strong>Export save</strong>. In a browser, check your downloads for the <code>.json</code> file. On desktop, choose where to save it. Keep the file somewhere you can find it later.</p>
+            </li>
+            <li>
+              <h4>Try the original slot first</h4>
+              <p>Reopen the same game address in the browser profile you used to play, or open the same desktop installation. Choose your slot and select <strong>Continue from selected slot</strong>. If the newest checkpoint is damaged, the game can restore an earlier valid one when available.</p>
+            </li>
+            <li>
+              <h4>Restore or transfer the backup</h4>
+              <p>In a compatible build, choose an empty slot from the main menu. Select <strong>Import a save into an empty slot</strong> and choose your exported file. Leave the original slot and backup intact until you’ve confirmed the restored progress.</p>
+            </li>
+            <li>
+              <h4>If the browser can’t save</h4>
+              <p>Export before closing or reloading. If the game says another tab has permission to save, back up any progress in each open game tab, then reopen the game in one tab and try again.</p>
             </li>
           </ol>
         </section>
@@ -334,7 +362,7 @@
           </details>
           <details>
             <summary>Will I be able to take a demo save into the game?</summary>
-            <p>Save export and transfer are planned. Instructions will appear after the transfer has been verified with both released editions.</p>
+            <p>Save export and transfer are planned. The <a href="#save-backups">save backup and recovery guide</a> describes the steps tested internally. Compatibility will be confirmed with the released editions.</p>
           </details>
           <details>
             <summary>What can I use with a keyboard or reduced motion?</summary>
@@ -366,7 +394,7 @@
         </article>
         <article>
           <h3>Play and download availability</h3>
-          <p>Check this site’s release status for official downloads and play links. When builds are available, this site will include supported browsers and systems, along with save backup and transfer instructions.</p>
+          <p>Check release status for official play and download links. We’ll list verified browsers, systems and save compatibility there when builds are available.</p>
           <a href="#editions">Check release status <span aria-hidden="true">↗</span></a>
         </article>
       </div>
