@@ -115,7 +115,7 @@ for (const edition of [
     otherUrl: /\/editions\/life-on-a-margin\.html$/,
     label: "Free browser demo",
     verified: /internal browser build resumed the same universe/,
-    scene: "Chicago River District"
+    scene: "West Market prototype"
   },
   {
     title: "Life on a Margin",
@@ -165,6 +165,23 @@ for (const edition of [
     await expect(page).toHaveURL(edition.otherUrl);
   });
 }
+
+test("planned West Loop milestones stay separate from release status", async ({ page }) => {
+  await page.goto("./#editions");
+  const demoCard = page.locator(".edition").filter({ hasText: "The First Trade" });
+  await expect(demoCard).toContainText("in development, set in Chicago’s West Loop");
+  await expect(demoCard).toContainText("make your first investment");
+  await demoCard.getByRole("link", { name: "Browser demo details" }).click();
+  const details = page.getByRole("region", { name: "Start your first trade" });
+  await expect(details).toContainText("at your own pace");
+  await expect(details.getByRole("listitem")).toHaveText([
+    /commercial credit case at Mercantile/,
+    /savings or pay down loan principal/,
+    /Make your first investment/,
+    /supplier order with Inez/
+  ]);
+  await expect(page.getByRole("region", { name: "Release status" })).toContainText("Not yet released");
+});
 
 test("skip navigation and answer disclosures work with keyboard input", async ({ page }) => {
   await page.goto("./");

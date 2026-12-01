@@ -108,6 +108,8 @@ h2 { font: 500 clamp(2.2rem, 4.4vw, 4.35rem)/1 var(--serif); letter-spacing: -.0
 .edition-availability p:not(.release-status), .edition-detail-info p, .edition-detail-info dd { color: var(--muted); }
 .edition-availability .button, .edition-detail-info p { margin-top: 16px; }
 .edition-detail-info a { color: var(--gold); text-underline-offset: 3px; }
+.demo-milestones { margin: 6px 0 0; padding-inline-start: 1.3rem; }
+.demo-milestones li + li { margin-top: 5px; }
 .edition-capture { box-shadow: 10px 10px 0 #07130f80; }
 .edition-capture img { height: clamp(260px, 33vw, 420px); object-fit: cover; object-position: 47% center; }
 .edition-capture.capture-west-market img { object-position: 20% center; }
