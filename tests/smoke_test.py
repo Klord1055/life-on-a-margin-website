@@ -164,6 +164,14 @@ class SiteSmokeTest(unittest.TestCase):
                 self.assertIn("Not yet released", self.copy[ROOT / page])
                 self.assertIn("Verified internally", self.copy[ROOT / page])
 
+    def test_demo_milestones_describe_planned_west_loop_scope(self):
+        demo = self.copy[ROOT / "editions/first-trade.html"]
+        self.assertIn("in development, set in Chicago’s West Loop", self.html)
+        self.assertIn("Planned demo milestones", demo)
+        self.assertIn("commercial credit case at Mercantile", demo)
+        self.assertIn("supplier order with Inez", demo)
+        self.assertIn("West Market prototype", demo)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
