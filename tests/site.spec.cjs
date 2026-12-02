@@ -285,9 +285,15 @@ test("the first-session guide connects release-safe instructions and practice", 
   const walkthrough = page.getByRole("region", { name: "Your first session" });
   await expect(walkthrough).toBeInViewport();
   await expect(walkthrough.getByText(/tested development build/)).toBeVisible();
-  await expect(walkthrough.getByRole("listitem")).toHaveCount(4);
+  await expect(walkthrough.getByRole("listitem")).toHaveCount(5);
   await expect(walkthrough.getByText("Export save", { exact: true })).toBeVisible();
   expect(await page.locator("html").evaluate((node) => node.scrollWidth - node.clientWidth)).toBe(0);
+  await walkthrough.getByRole("link", { name: "Compare saving with paying down a loan" }).click();
+  await expect(page).toHaveURL(/#payday-lesson$/);
+  const choices = page.getByRole("article", { name: "A payday decision" });
+  await expect(choices.getByRole("heading", { name: "Move $100 to savings" })).toBeVisible();
+  await expect(choices.getByRole("heading", { name: "Pay $100 toward principal" })).toBeVisible();
+  await page.goBack();
   await walkthrough.getByRole("link", { name: "Practice weighing a purchase" }).click();
   await expect(page).toHaveURL(/#academy$/);
 });
@@ -315,7 +321,7 @@ test.describe("without JavaScript", () => {
     await page.goto("./#guide");
     await expect(page.getByRole("search", { name: "Player guide" })).toBeHidden();
     await expect(page.locator("#guide-results > div").filter({ visible: true })).toHaveCount(3);
-    await expect(page.getByRole("region", { name: "Your first session" }).getByRole("listitem")).toHaveCount(4);
+    await expect(page.getByRole("region", { name: "Your first session" }).getByRole("listitem")).toHaveCount(5);
     const backupGuide = page.getByRole("region", { name: "Back up and recover a save" });
     await expect(backupGuide.getByText(/Clearing site data can remove them/)).toBeVisible();
   });
@@ -332,10 +338,28 @@ test.describe("without JavaScript", () => {
     await expect(lesson.getByText(/buying as needed costs \$288 and leaves \$62/)).toBeVisible();
     await expect(lesson.getByRole("button", { name: "Compare purchase costs" })).toBeHidden();
   });
+
+  test("the payday comparison and answer work with the keyboard", async ({ page }) => {
+    await page.goto("./#payday-lesson");
+    const lesson = page.getByRole("article", { name: "A payday decision" });
+    await expect(lesson.locator("dl").nth(0).locator("dd")).toHaveText(["$250", "$100", "$1,200"]);
+    await expect(lesson.locator("dl").nth(1).locator("dd")).toHaveText(["$250", "$0", "$1,100"]);
+
+    const toggle = lesson.locator("summary");
+    const answer = lesson.getByText(/you would be \$50 short on rent/);
+    await expect(answer).toBeHidden();
+    await toggle.focus();
+    await toggle.press("Enter");
+    await expect(answer).toBeVisible();
+    await expect(lesson.getByText(/Principal is the amount borrowed/)).toBeVisible();
+    await toggle.press("Space");
+    await expect(answer).toBeHidden();
+  });
 });
 
 test("the landing page passes an automated accessibility scan", async ({ page }) => {
   await page.goto("./");
   await page.getByText("Show the cash flow", { exact: true }).click();
+  await page.getByText("See what happens when rent is due", { exact: true }).click();
   await expectNoAccessibilityViolations(page);
 });
