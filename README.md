@@ -13,7 +13,7 @@ The website includes an interactive Chicago district showcase, dedicated pages f
 
 The Academy also compares the cash cost of ordering by the unit and buying a bulk lot. The comparison runs in the browser, in integer cents, with a worked example for visitors using the site without JavaScript.
 
-The first-session walkthrough is linked from both edition pages. It covers movement, character creation, work, a trade decision and keeping a save backup, with the tested development controls identified as provisional.
+The first-session walkthrough is linked from both edition pages. It covers movement, character creation, work, a trade decision and keeping a save backup, with the tested development controls identified as provisional. The walkthrough links to a payday lesson comparing available cash and remaining loan principal when a bill is due.
 
 ## Local preview
 
