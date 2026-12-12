@@ -53,6 +53,7 @@ body {
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 p, li, dd, td { text-wrap: pretty; }
+dd { margin: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .payday-choices dd, .supplier-result dd, .supplier-fields input, .compare-table td, .stat strong { font-variant-numeric: tabular-nums; }
 img { max-width: 100%; height: auto; display: block; }
@@ -121,7 +122,9 @@ table { border-collapse: collapse; width: 100%; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 62%; transform-origin: 50% 70%; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
   linear-gradient(180deg, rgba(7, 12, 23, .55) 0%, rgba(7, 12, 23, .08) 22%, rgba(7, 12, 23, .1) 44%, rgba(7, 12, 23, .84) 78%, var(--night) 100%),
+  linear-gradient(90deg, rgba(7, 12, 23, .78) 0%, rgba(7, 12, 23, .5) 38%, rgba(7, 12, 23, .08) 68%, transparent 100%),
   radial-gradient(70% 60% at 15% 90%, rgba(7, 12, 23, .7), transparent 70%); }
+.hero .eyebrow { text-shadow: 0 2px 12px rgba(0, 0, 0, .8); }
 .hero-copy { max-width: 860px; }
 .hero h1 { font-size: clamp(3.6rem, 12.5vw, 10.5rem); letter-spacing: .01em; line-height: .84; margin-bottom: 22px; text-shadow: 0 10px 40px rgba(0, 0, 0, .45); }
 .hero h1 span { display: block; color: var(--sodium); }
@@ -147,7 +150,7 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12p
 .capture-title { color: var(--paper); font-weight: 600; }
 
 /* Section shells */
-.band { padding: clamp(80px, 11vw, 150px) 0; }
+.band { padding: clamp(72px, 9vw, 124px) 0; }
 .band-tight { padding: clamp(56px, 8vw, 104px) 0; }
 .band-alt { background: linear-gradient(180deg, var(--ink), var(--night-2) 25%, var(--night-2) 75%, var(--night)); border-block: 1px solid var(--line); }
 .section-intro { max-width: 760px; margin-bottom: clamp(40px, 6vw, 72px); }
@@ -155,7 +158,7 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12p
 .section-intro > p:not(.eyebrow) { color: var(--mist); font-size: clamp(1.04rem, 1.4vw, 1.18rem); max-width: 60ch; }
 
 /* A day in the West Loop */
-.moments { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(72px, 10vw, 140px); }
+.moments { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(64px, 8vw, 112px); }
 .moment { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .moment-flip .moment-copy { order: 2; }
 .moment-step { display: flex; align-items: center; gap: 12px; color: var(--sodium); margin-bottom: 18px; }
@@ -195,14 +198,15 @@ figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12p
 .play-cta .hero-actions { margin-bottom: 0; }
 
 /* Editions */
-.edition-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; }
+.edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .edition { display: flex; flex-direction: column; padding: clamp(24px, 3.2vw, 40px); border-radius: 24px; border: 1px solid var(--line); background: var(--night-2); transition: border-color .3s ease; }
 .edition:hover { border-color: var(--line-strong); }
 .edition-live { background: radial-gradient(90% 70% at 0% 100%, rgba(244, 168, 61, .16), transparent 70%), linear-gradient(160deg, var(--dusk), var(--night-2)); border-color: rgba(244, 168, 61, .35); }
 .edition h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); font-weight: 700; letter-spacing: -.025em; margin: 10px 0 14px; }
 .edition p:not(.edition-kind):not(.release-status) { color: var(--mist); }
 .edition-kind { color: var(--sodium); margin: 0; font-size: .74rem; }
-.edition-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.edition-feature { display: grid; grid-template-rows: auto 1fr; gap: 24px; }
+.edition-art img { aspect-ratio: 16 / 9; object-fit: cover; }
 .edition-feature > div { display: flex; flex-direction: column; height: 100%; }
 .edition-art { margin: 0; }
 .edition-art img { width: 100%; border-radius: 12px; border: 1px solid var(--line); }
