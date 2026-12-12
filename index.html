@@ -11,6 +11,7 @@
   <script src="district-preview.js" defer></script>
   <script src="academy-supplies.js" defer></script>
   <script src="site-menu.js" defer></script>
+  <script src="site-motion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -130,14 +131,14 @@
         <p>Both editions are in development. Play and download links will appear here after the published builds are verified.</p>
       </div>
       <div class="edition-grid">
-        <article class="edition">
+        <article class="edition" data-edition="first-trade" data-release="unreleased">
           <p class="edition-kind">Browser demo · Free</p>
           <h3>Life on a Margin: The First Trade</h3>
           <p>A free browser demo in development, set in Chicago’s West Loop. Review a commercial credit case, make your first investment and help a bakery choose how to pay for supplies.</p>
           <p class="release-status"><span aria-hidden="true"></span> Not yet released</p>
           <a class="edition-link" href="editions/first-trade.html">Browser demo details</a>
         </article>
-        <article class="edition edition-feature">
+        <article class="edition edition-feature" data-edition="life-on-a-margin" data-release="unreleased">
           <figure class="edition-art">
             <img src="assets/market-at-dusk.png" alt="Original concept art of a suited traveler looking toward a stock exchange on a rain-dark street at dusk." width="448" height="344" loading="lazy">
             <figcaption><span class="capture-label">Original concept art</span> Market at dusk</figcaption>
@@ -150,6 +151,21 @@
             <a class="edition-link" href="editions/life-on-a-margin.html">Downloadable game details</a>
           </div>
         </article>
+      </div>
+      <div class="compare">
+        <table class="compare-table">
+          <caption>Compare the editions</caption>
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Detail</span></th><th scope="col">The First Trade</th><th scope="col">Life on a Margin</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Format</th><td>Free browser demo</td><td>Downloadable game</td></tr>
+            <tr><th scope="row">Where it runs</th><td>Desktop browsers, listed after testing</td><td>Windows first, other systems listed after testing</td></tr>
+            <tr><th scope="row">What you play</th><td>The opening in the West Loop: a credit case, your first pay, a first investment and Inez’s supplier order</td><td>A full career and life in Chicago, with work, money, neighbors and time</td></tr>
+            <tr><th scope="row">Saves</th><td>Browser save with a backup file you export</td><td>Importing a First Trade save is planned and tested internally</td></tr>
+            <tr><th scope="row">Status</th><td><span class="table-status">In development</span></td><td><span class="table-status">In development</span></td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

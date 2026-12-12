@@ -30,6 +30,11 @@ test("main navigation, release status and hero artwork work", async ({ page }) =
     "Engineering": "#engineering",
     "FAQ": "#faq"
   })) {
+    const menu = page.getByRole("button", { name: "Menu" });
+    if (await menu.isVisible()) {
+      await menu.click();
+      await expect(menu).toHaveAttribute("aria-expanded", "true");
+    }
     await nav.getByRole("link", { name: label, exact: true }).click();
     expect(new URL(page.url()).hash).toBe(anchor);
     await expect(page.locator(anchor)).toBeVisible();
@@ -44,8 +49,14 @@ test("main navigation, release status and hero artwork work", async ({ page }) =
     expect(new URL(page.url()).hash).toBe(anchor);
   }
 
-  const heroImage = page.getByRole("img", { name: /suited traveler/ });
-  await expect(heroImage).toHaveJSProperty("naturalWidth", 448);
+  const heroImage = page.getByRole("img", { name: /West Market Station, next to Kiln Street Bakery/ });
+  await expect(heroImage).toHaveJSProperty("naturalWidth", 1816);
+  const conceptArt = page.getByRole("img", { name: /suited traveler/ });
+  await conceptArt.scrollIntoViewIfNeeded();
+  await expect(conceptArt).toHaveJSProperty("naturalWidth", 448);
+  const compare = page.getByRole("table", { name: "Compare the editions" });
+  await expect(compare.getByText("In development", { exact: true })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: /play demo|download game/i })).toHaveCount(0);
   const dimensions = await page.evaluate(() => ({
     width: document.documentElement.clientWidth,
     contentWidth: document.documentElement.scrollWidth

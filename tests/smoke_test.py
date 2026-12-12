@@ -3,6 +3,7 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -171,6 +172,24 @@ class SiteSmokeTest(unittest.TestCase):
         self.assertIn("commercial credit case at Mercantile", demo)
         self.assertIn("supplier order with Inez", demo)
         self.assertIn("West Market prototype", demo)
+
+    def test_unreleased_editions_render_no_play_or_download_controls(self):
+        """Release state lives on each edition card. While a card says unreleased,
+        no page may offer a play or download control or link to a build."""
+        release = re.findall(r'data-release="([a-z]+)"', self.html)
+        self.assertEqual(["unreleased", "unreleased"], release)
+        blocked_text = re.compile(r"\b(play demo|play now|download game|download now|install)\b", re.I)
+        blocked_href = re.compile(r"(\.exe|\.msi|\.zip|\.pck|itch\.io|steampowered|/play\b|/download\b)", re.I)
+        for path, copy in self.copy.items():
+            with self.subTest(page=path.name):
+                for href, label in re.findall(r'<a\b[^>]*href="([^"]*)"[^>]*>(.*?)</a>', copy, re.S):
+                    self.assertNotRegex(label, blocked_text)
+                    self.assertNotRegex(href, blocked_href)
+                self.assertNotRegex(copy, r'<button[^>]*>\s*(Play|Download)')
+
+    def test_edition_comparison_keeps_both_editions_in_development(self):
+        self.assertIn("Compare the editions", self.html)
+        self.assertEqual(2, self.html.count('<span class="table-status">In development</span>'))
 
 
 if __name__ == "__main__":
