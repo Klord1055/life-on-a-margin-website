@@ -2,67 +2,84 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Life on a Margin is an open-world financial career and life simulation RPG in development by Klord Fernandez Cayetano.">
-  <meta name="theme-color" content="#0b1322">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Life on a Margin</title>
+  <meta name="description" content="Life on a Margin is an open world financial career and life simulation set in Chicago. Play The First Trade, the free browser demo, today.">
+  <meta name="theme-color" content="#070c17">
+  <link rel="canonical" href="https://klord1055.github.io/life-on-a-margin-website/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Life on a Margin">
+  <meta property="og:title" content="Life on a Margin">
+  <meta property="og:description" content="Life on a Margin is an open world financial career and life simulation set in Chicago. Play The First Trade, the free browser demo, today.">
+  <meta property="og:url" content="https://klord1055.github.io/life-on-a-margin-website/">
+  <meta property="og:image" content="https://klord1055.github.io/life-on-a-margin-website/assets/captures/west-loop-street.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script src="guide-search.js" defer></script>
+  <script src="legacy-anchors.js"></script>
   <script src="district-preview.js" defer></script>
-  <script src="academy-supplies.js" defer></script>
   <script src="site-menu.js" defer></script>
   <script src="site-motion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <p class="preview-ribbon">Private redesign preview. This is not the live site.</p>
   <header class="site-header">
     <div class="frame header-inner">
       <a class="wordmark" href="#top" aria-label="Life on a Margin, home">
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Life on a Margin</span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
       <nav id="site-nav" aria-label="Main navigation">
         <a href="#game">The game</a>
         <a href="#editions">Editions</a>
-        <a href="#guide">Player guide</a>
-        <a href="#academy">Academy</a>
+        <a href="guide.html">Player guide</a>
+        <a href="academy.html">Academy</a>
         <a href="#updates">Updates</a>
-        <a href="#engineering">Engineering</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="status-link" href="#editions"><span aria-hidden="true"></span> In development</a>
+      <a class="nav-play" href="play/">Play free</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="frame hero-inner">
+      <figure class="hero-media">
+        <img class="pixel" src="assets/captures/west-loop-street.webp" alt="A pixel art street in the West Loop at blue hour. A suited character stands outside West Market Station, next to Kiln Street Bakery, while cars pass on Randolph Street." width="1816" height="648" fetchpriority="high">
+      </figure>
+      <div class="frame">
         <div class="hero-copy">
-          <p class="eyebrow">Open-world financial career and life sim</p>
-          <h1 id="hero-title">Life on a Margin</h1>
+          <p class="eyebrow">Open world financial career and life sim</p>
+          <h1 id="hero-title">Life on a <span>Margin</span></h1>
           <p class="tagline">You can beat the market. You can’t beat time.</p>
           <p class="description">Start over in Chicago’s West Loop with one suit and a thin bank balance. Take credit cases, keep up with rent, invest what’s left and help the neighbors who count on your advice.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#game">Explore the game</a>
-            <a class="button button-secondary" href="#editions">Release status</a>
+            <a class="button button-primary" href="play/"><span class="play-glyph" aria-hidden="true"></span> Play The First Trade</a>
+            <a class="button button-secondary" href="#game">Explore the game</a>
           </div>
-          <p class="hero-status"><span aria-hidden="true"></span> Both editions are in development · No release dates yet</p>
+          <p class="status-chip is-live"><span aria-hidden="true"></span> The First Trade · Free in your browser</p>
         </div>
-        <figure class="hero-shot">
-          <img class="pixel" src="assets/preview/west-loop-street.webp" alt="A pixel-art street in the West Loop. A suited character stands outside West Market Station, next to Kiln Street Bakery, while cars pass on Randolph Street." width="1816" height="648" fetchpriority="high">
-          <figcaption><span class="capture-label">Development gameplay</span> Arriving at West Market Station</figcaption>
-        </figure>
       </div>
+      <p class="hero-caption"><span class="capture-label">In game capture</span> Arriving at West Market Station</p>
     </section>
 
-    <section class="day-band" id="game" aria-labelledby="game-title">
+    <section class="stats" aria-label="The First Trade at a glance">
+      <dl class="frame">
+        <div class="stat"><dt><span>Setting</span></dt><dd><strong>West Loop, Chicago</strong></dd></div>
+        <div class="stat"><dt><span>Price</span></dt><dd><strong>Free to play</strong></dd></div>
+        <div class="stat"><dt><span>Account</span></dt><dd><strong>None needed</strong></dd></div>
+        <div class="stat"><dt><span>Runs in</span></dt><dd><strong>Desktop browsers</strong></dd></div>
+      </dl>
+    </section>
+
+    <section class="band" id="game" aria-labelledby="game-title">
       <div class="frame">
         <div class="section-intro">
           <p class="eyebrow">A day in the West Loop</p>
           <h2 id="game-title">One neighborhood. Three decisions.</h2>
-          <p>Every day pulls you between the street, the office and the people around you. Here is what that looks like in the current development build.</p>
+          <p>Every day pulls you between the street, the office and the people around you. This is what that looks like in The First Trade.</p>
         </div>
 
         <ol class="moments">
@@ -77,13 +94,13 @@
                 <button aria-controls="river-district-view" aria-pressed="true" type="button">River District</button>
                 <button aria-controls="west-market-view" aria-pressed="false" type="button">West Market</button>
               </div>
-              <figure class="district-view" id="river-district-view">
-                <img class="pixel" src="assets/gameplay/river-district.webp" alt="An overhead pixel-art street in Chicago with storefronts, passing cars and a suited character on the sidewalk." width="744" height="314" loading="lazy">
-                <figcaption><span class="capture-label">Development gameplay</span> <span class="capture-title">Chicago River District</span></figcaption>
+              <figure class="shot district-view" id="river-district-view">
+                <div class="shot-frame"><img class="pixel" src="assets/gameplay/river-district.webp" alt="An overhead pixel art street in Chicago with storefronts, passing cars and a suited character on the sidewalk." width="744" height="314" loading="lazy"></div>
+                <figcaption><span class="capture-label">In game capture</span> <span class="capture-title">Chicago River District</span></figcaption>
               </figure>
-              <figure class="district-view" id="west-market-view">
-                <img class="pixel" src="assets/gameplay/west-market.webp" alt="A suited character outside West Market Station, with a brick bakery and neighboring storefront along the block." width="744" height="314" loading="lazy">
-                <figcaption><span class="capture-label">Development gameplay</span> <span class="capture-title">West Market</span></figcaption>
+              <figure class="shot district-view" id="west-market-view">
+                <div class="shot-frame"><img class="pixel" src="assets/gameplay/west-market.webp" alt="A suited character outside West Market Station, with a brick bakery and neighboring storefront along the block." width="744" height="314" loading="lazy"></div>
+                <figcaption><span class="capture-label">In game capture</span> <span class="capture-title">West Market</span></figcaption>
               </figure>
             </div>
           </li>
@@ -113,284 +130,118 @@
               <p class="moment-step"><span>03</span> Advise</p>
               <h3>Help Inez choose a supplier order</h3>
               <p>Kiln Street Bakery needs supplies. Buying only what it needs keeps cash on hand, and a bulk box costs less per unit but more today. Your advice decides what the shop can still afford.</p>
-              <a class="text-link" href="#supplier-lesson">Try the same math in the Academy</a>
+              <a class="text-link" href="academy.html#supplier-lesson">Try the same math in the Academy</a>
             </div>
-            <figure class="moment-shot">
-              <img class="pixel" src="assets/preview/kiln-street-bakery.webp" alt="Inside Kiln Street Bakery in pixel art. The baker stands behind a counter of bread while the player waits at the front." width="1544" height="844" loading="lazy">
-              <figcaption><span class="capture-label">Development gameplay</span> Inside Kiln Street Bakery</figcaption>
+            <figure class="shot">
+              <div class="shot-frame"><img class="pixel" src="assets/captures/kiln-street-bakery.webp" alt="Inside Kiln Street Bakery in pixel art. The baker stands behind a counter of bread while the player waits at the front." width="1544" height="844" loading="lazy"></div>
+              <figcaption><span class="capture-label">In game capture</span> Inside Kiln Street Bakery</figcaption>
             </figure>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="frame editions" id="editions" aria-labelledby="editions-title">
-      <div class="section-intro">
-        <p class="eyebrow">Release status</p>
-        <h2 id="editions-title">Two ways to begin.</h2>
-        <p>Both editions are in development. Play and download links will appear here after the published builds are verified.</p>
-      </div>
-      <div class="edition-grid">
-        <article class="edition" data-edition="first-trade" data-release="unreleased">
-          <p class="edition-kind">Browser demo · Free</p>
-          <h3>Life on a Margin: The First Trade</h3>
-          <p>A free browser demo in development, set in Chicago’s West Loop. Review a commercial credit case, make your first investment and help a bakery choose how to pay for supplies.</p>
-          <p class="release-status"><span aria-hidden="true"></span> Not yet released</p>
-          <a class="edition-link" href="editions/first-trade.html">Browser demo details</a>
-        </article>
-        <article class="edition edition-feature" data-edition="life-on-a-margin" data-release="unreleased">
-          <figure class="edition-art">
-            <img src="assets/market-at-dusk.png" alt="Original concept art of a suited traveler looking toward a stock exchange on a rain-dark street at dusk." width="448" height="344" loading="lazy">
-            <figcaption><span class="capture-label">Original concept art</span> Market at dusk</figcaption>
-          </figure>
+    <section class="band-tight" aria-labelledby="play-title">
+      <div class="frame">
+        <div class="play-cta">
+          <img class="pixel" src="assets/captures/kiln-street-bakery.webp" alt="" width="1544" height="844" loading="lazy">
           <div>
-            <p class="edition-kind">Downloadable game · Windows first</p>
-            <h3>Life on a Margin</h3>
-            <p>The complete financial career and life simulation RPG. Windows is the first target. Supported systems and save transfer instructions will be listed after testing.</p>
-            <p class="release-status"><span aria-hidden="true"></span> Not yet released</p>
-            <a class="edition-link" href="editions/life-on-a-margin.html">Downloadable game details</a>
+            <p class="eyebrow">Free browser demo</p>
+            <h2 id="play-title">Your first trade starts tonight.</h2>
+            <p>Step off the train at West Market Station, take your first credit case at Mercantile and help Inez decide how Kiln Street Bakery pays for supplies. No account and nothing to install.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="play/"><span class="play-glyph" aria-hidden="true"></span> Play now</a>
+              <a class="button button-secondary" href="guide.html#first-session">How to play</a>
+            </div>
           </div>
-        </article>
-      </div>
-      <div class="compare">
-        <table class="compare-table" role="table">
-          <caption>Compare the editions</caption>
-          <thead role="rowgroup">
-            <tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">Detail</span></th><th scope="col" role="columnheader">The First Trade</th><th scope="col" role="columnheader">Life on a Margin</th></tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row"><th scope="row" role="rowheader">Format</th><td role="cell" data-label="The First Trade">Free browser demo</td><td role="cell" data-label="Life on a Margin">Downloadable game</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Where it runs</th><td role="cell" data-label="The First Trade">Desktop browsers, listed after testing</td><td role="cell" data-label="Life on a Margin">Windows first, other systems listed after testing</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">What you play</th><td role="cell" data-label="The First Trade">The opening in the West Loop: a credit case, your first pay, a first investment and Inez’s supplier order</td><td role="cell" data-label="Life on a Margin">A full career and life in Chicago, with work, money, neighbors and time</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Saves</th><td role="cell" data-label="The First Trade">Browser save with a backup file you export</td><td role="cell" data-label="Life on a Margin">Importing a First Trade save is planned and tested internally</td></tr>
-            <tr role="row"><th scope="row" role="rowheader">Status</th><td role="cell" data-label="The First Trade"><span class="table-status">In development</span></td><td role="cell" data-label="Life on a Margin"><span class="table-status">In development</span></td></tr>
-          </tbody>
-        </table>
+        </div>
       </div>
     </section>
 
-    <nav class="player-paths frame" aria-label="For players">
-      <a href="#first-session"><span>Guide</span> Your first session</a>
-      <a href="#save-backups"><span>Saves</span> Back up and transfer</a>
-      <a href="#academy"><span>Academy</span> Practice the decisions</a>
-      <a href="#faq"><span>Help</span> FAQ and support</a>
-    </nav>
-
-    <section class="guide-band" id="guide" aria-labelledby="guide-title">
-      <div class="frame guide-inner">
-        <div>
-          <p class="eyebrow">Player guide</p>
-          <h2 id="guide-title">Getting started</h2>
-          <p class="guide-status">Both editions are in development.</p>
-          <p>Check the <a href="#editions">release status</a> for confirmed browser and download links. The notes here describe the intended experience.</p>
-        <div class="guide-links">
-          <a class="guide-jump" href="#first-session">Read the first-session walkthrough</a>
-          <a class="guide-jump" href="#save-backups">Save backup and recovery guide</a>
+    <section class="band" id="editions" aria-labelledby="editions-title">
+      <div class="frame">
+        <div class="section-intro">
+          <p class="eyebrow">Editions</p>
+          <h2 id="editions-title">Two ways to begin.</h2>
+          <p>The First Trade is free to play in your browser today. The full game is in development, with Windows first.</p>
         </div>
-        </div>
-        <div class="guide-topics">
-          <form class="guide-search" role="search" aria-label="Player guide" hidden>
-            <label for="guide-query">Search guide topics</label>
-            <div class="guide-search-controls">
-              <input id="guide-query" type="search" aria-controls="guide-results" placeholder="Try “save” or “Windows”">
-              <button class="button button-secondary" type="reset">Clear</button>
+        <div class="edition-grid">
+          <article class="edition edition-live" data-edition="first-trade" data-release="released">
+            <p class="edition-kind">Browser demo · Free</p>
+            <h3>Life on a Margin: The First Trade</h3>
+            <p>The opening of the game in Chicago’s West Loop. Review a commercial credit case, make your first investment and help a bakery choose how to pay for supplies.</p>
+            <p class="release-status is-live"><span aria-hidden="true"></span> Available now</p>
+            <div class="edition-actions">
+              <a class="button button-primary" href="play/">Play now</a>
+              <a class="edition-link" href="editions/first-trade.html">Browser demo details</a>
             </div>
-            <p class="guide-search-status" role="status"></p>
-          </form>
-          <dl class="guide-list" id="guide-results">
+          </article>
+          <article class="edition edition-feature" data-edition="life-on-a-margin" data-release="unreleased">
+            <figure class="edition-art">
+              <img src="assets/market-at-dusk.png" alt="Original concept art of a suited traveler looking toward a stock exchange on a rain dark street at dusk." width="448" height="344" loading="lazy">
+              <figcaption><span class="capture-label">Original concept art</span> Market at dusk</figcaption>
+            </figure>
             <div>
-              <dt>Choose an edition</dt>
-              <dd>The First Trade introduces the decisions that connect work, investing and everyday life. Life on a Margin is the downloadable game and is being developed for offline play, with Windows as the first target.</dd>
-            </div>
-            <div>
-              <dt>Read the terms of a decision</dt>
-              <dd>In a career assignment, separate the facts provided from the assumptions you need to make. Before placing a trade, compare the size of the position with the cash you have available and ask what would happen if the price moved against you.</dd>
-            </div>
-            <div>
-              <dt>Continue from a save</dt>
-              <dd>Use a browser backup to recover progress or move it into a compatible build. See the <a href="#save-backups">save backup and recovery guide</a> for the development workflow.</dd>
-            </div>
-          </dl>
-        </div>
-        <section class="guide-session" id="first-session" aria-labelledby="first-session-title">
-          <div class="session-overview">
-            <h3 id="first-session-title">Your first session</h3>
-            <p>These steps describe a tested development build. Check back for final release controls.</p>
-            <dl class="session-controls">
-              <div>
-                <dt>Move</dt>
-                <dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys</dd>
+              <p class="edition-kind">Downloadable game · Windows first</p>
+              <h3>Life on a Margin</h3>
+              <p>The complete financial career and life simulation. Windows is the first target. Supported systems and save transfer steps will be listed when it launches.</p>
+              <p class="release-status"><span aria-hidden="true"></span> In development</p>
+              <div class="edition-actions">
+                <a class="edition-link" href="editions/life-on-a-margin.html">Downloadable game details</a>
               </div>
-              <div>
-                <dt>Interact</dt>
-                <dd>Press <kbd>E</kbd> near a place or person. Click or tap a place to walk there and interact.</dd>
-              </div>
-            </dl>
-          </div>
-          <ol class="session-steps">
-            <li>
-              <h4>Create a character</h4>
-              <p>Select an empty save slot, enter a first and last name, choose an appearance and select <strong>Begin career</strong>.</p>
-            </li>
-            <li>
-              <h4>Try a career assignment</h4>
-              <p>At the work desk, apply for a role, open a case and submit your answers. Check the feedback and any pay credited to checking.</p>
-            </li>
-            <li>
-              <h4>Decide what to do with your pay</h4>
-              <p>Before moving money into savings or making an extra loan payment, check what bills are due and how much cash you’ll need. <a href="#payday-lesson">Compare saving with paying down a loan</a> in the Academy.</p>
-            </li>
-            <li>
-              <h4>Check cash before placing a trade</h4>
-              <p>Open the market, compare price history and decide what you can afford after bills. <a href="#academy">Practice weighing a purchase</a> in the Academy.</p>
-            </li>
-            <li>
-              <h4>Save and keep a backup</h4>
-              <p>Use <strong>Save progress</strong> to record your session and <strong>Export save</strong> to keep a separate copy. To resume, choose the same slot and select <strong>Continue from selected slot</strong>.</p>
-            </li>
-          </ol>
-        </section>
-        <section class="guide-session" id="save-backups" aria-labelledby="save-backups-title">
-          <div class="session-overview">
-            <h3 id="save-backups-title">Back up and recover a save</h3>
-            <p>These steps apply to the development builds. Compatibility between released editions still needs testing.</p>
-            <p>Browser saves stay in the browser profile you used to play. Clearing site data can remove them. Keep a separate backup file.</p>
-          </div>
-          <ol class="session-steps">
-            <li>
-              <h4>Export a backup</h4>
-              <p>While playing, select <strong>Export save</strong>. In a browser, check your downloads for the <code>.json</code> file. On desktop, choose where to save it. Keep the file somewhere you can find it later.</p>
-            </li>
-            <li>
-              <h4>Try the original slot first</h4>
-              <p>Reopen the same game address in the browser profile you used to play, or open the same desktop installation. Choose your slot and select <strong>Continue from selected slot</strong>. If the newest checkpoint is damaged, the game can restore an earlier valid one when available.</p>
-            </li>
-            <li>
-              <h4>Restore or transfer the backup</h4>
-              <p>In a compatible build, choose an empty slot from the main menu. Select <strong>Import a save into an empty slot</strong> and choose your exported file. Leave the original slot and backup intact until you’ve confirmed the restored progress.</p>
-            </li>
-            <li>
-              <h4>If the browser can’t save</h4>
-              <p>Export before closing or reloading. If the game says another tab has permission to save, back up any progress in each open game tab, then reopen the game in one tab and try again.</p>
-            </li>
-          </ol>
-        </section>
+            </div>
+          </article>
+        </div>
+        <div class="compare">
+          <table class="compare-table" role="table">
+            <caption>Compare the editions</caption>
+            <thead role="rowgroup">
+              <tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">Detail</span></th><th scope="col" role="columnheader">The First Trade</th><th scope="col" role="columnheader">Life on a Margin</th></tr>
+            </thead>
+            <tbody role="rowgroup">
+              <tr role="row"><th scope="row" role="rowheader">Format</th><td role="cell" data-label="The First Trade">Free browser demo</td><td role="cell" data-label="Life on a Margin">Downloadable game</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Where it runs</th><td role="cell" data-label="The First Trade">Current desktop browsers, with a keyboard</td><td role="cell" data-label="Life on a Margin">Windows first, other systems later</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">What you play</th><td role="cell" data-label="The First Trade">The opening in the West Loop: a credit case, your first pay, a first investment and Inez’s supplier order</td><td role="cell" data-label="Life on a Margin">A full career and life in Chicago, with work, money, neighbors and time</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Saves</th><td role="cell" data-label="The First Trade">Saved in your browser on this device</td><td role="cell" data-label="Life on a Margin">Importing a First Trade save is planned</td></tr>
+              <tr role="row"><th scope="row" role="rowheader">Status</th><td role="cell" data-label="The First Trade"><span class="table-status is-live">Available now</span></td><td role="cell" data-label="Life on a Margin"><span class="table-status">In development</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <nav class="player-paths" aria-label="For players">
+          <a href="guide.html#first-session"><span>Guide</span> Your first session</a>
+          <a href="guide.html#save-backups"><span>Saves</span> Back up and transfer</a>
+          <a href="academy.html"><span>Academy</span> Practice the decisions</a>
+          <a href="#faq"><span>Help</span> FAQ and support</a>
+        </nav>
       </div>
     </section>
 
-    <section class="frame academy" id="academy" aria-labelledby="academy-title">
-      <p class="eyebrow">Financial Academy</p>
-      <div class="section-intro">
-        <h2 id="academy-title">Practice the decisions.</h2>
-        <p>Work through fictional examples of cash flow, investing and spending decisions. No account is needed.</p>
-      </div>
-      <div class="academy-grid">
-        <article>
-          <h3>Profit versus cash</h3>
-          <p>A shop records $12,000 in sales and $9,000 in operating expenses. It has collected $8,000 from customers. It has paid all $9,000 of expenses. Can it cover a $500 bill with cash generated this period alone?</p>
-          <details>
-            <summary>Show the cash flow</summary>
-            <p>It earns $3,000 on its income statement, but the specified operating cash flows are negative $1,000. Cash generated this period does not cover the bill. A beginning cash balance could still cover it.</p>
-          </details>
-        </article>
-        <article>
-          <h3>Compounding</h3>
-          <p>Two fictional accounts start at $1,000 and credit a fixed 5% once a year for two years. One keeps all the interest in the account. The other pays it out every year. How much total interest does each earn?</p>
-          <details>
-            <summary>Show the interest calculation</summary>
-            <p>Keeping the interest earns $50 the first year and $52.50 the second, for $102.50 total. Taking it out earns $50 each year, for $100 total. The difference is interest earned on the first year's interest.</p>
-          </details>
-        </article>
-        <article>
-          <h3>Concentration risk</h3>
-          <p>Two players each have a $1,000 portfolio. One puts it all in one fictional company. The other holds $250 each in four companies. If only the shared company falls 20%, what happens to each portfolio?</p>
-          <details>
-            <summary>Show the portfolio impact</summary>
-            <p>The first loses $200 (20%) and the second loses $50 (5%). If several holdings fall together, the second portfolio can still lose more. Spreading exposure can reduce the impact of a single company’s setback.</p>
-          </details>
-        </article>
-      </div>
-      <article class="academy-payday" id="payday-lesson" aria-labelledby="payday-title">
-        <h3 id="payday-title">A payday decision</h3>
-        <p>You have $350 in checking, $0 in savings and $1,200 left on a loan. A $300 rent payment comes out of checking tomorrow. Your scheduled loan payment is already covered. You can transfer money back from savings immediately for free.</p>
-        <p>Which choice leaves enough cash available to pay rent?</p>
-        <div class="payday-choices">
-          <div>
-            <h4>Move $100 to savings</h4>
-            <dl>
-              <div><dt>Checking</dt><dd>$250</dd></div>
-              <div><dt>Savings</dt><dd>$100</dd></div>
-              <div><dt>Loan principal</dt><dd>$1,200</dd></div>
-            </dl>
-          </div>
-          <div>
-            <h4>Pay $100 toward principal</h4>
-            <dl>
-              <div><dt>Checking</dt><dd>$250</dd></div>
-              <div><dt>Savings</dt><dd>$0</dd></div>
-              <div><dt>Loan principal</dt><dd>$1,100</dd></div>
-            </dl>
-          </div>
-        </div>
-        <details>
-          <summary>See what happens when rent is due</summary>
-          <p>With savings, you can move $50 back to checking, pay rent and keep $50 in savings. With the extra loan payment, you would be $50 short on rent.</p>
-          <p>Principal is the amount borrowed that remains unpaid. Paying it down can reduce future interest, but the $100 you paid is no longer available for bills.</p>
-        </details>
-      </article>
-      <article class="academy-supplier" id="supplier-lesson" aria-labelledby="supplier-title">
-        <div class="supplier-intro">
-          <h3 id="supplier-title">Buying in bulk</h3>
-          <p>A small shop needs supplies for one order. It can buy only what it needs for $4.80 each, or pay $360 upfront for a box of 100 at $3.60 each.</p>
-        </div>
-        <form id="supplier-form" aria-labelledby="supplier-title" novalidate hidden>
-          <div class="supplier-fields">
-            <div>
-              <label for="supplier-quantity">Units needed</label>
-              <span id="supplier-quantity-help">1 to 100 whole units</span>
-              <input id="supplier-quantity" type="text" inputmode="numeric" autocomplete="off" maxlength="12" value="60" aria-describedby="supplier-quantity-help">
-            </div>
-            <div>
-              <label for="supplier-cash">Cash available ($)</label>
-              <span id="supplier-cash-help">Up to two decimal places</span>
-              <input id="supplier-cash" type="text" inputmode="decimal" autocomplete="off" maxlength="12" value="350.00" aria-describedby="supplier-cash-help">
-            </div>
-          </div>
-          <p id="supplier-error" class="supplier-error" role="alert" hidden></p>
-          <button type="submit" class="button button-primary">Compare purchase costs</button>
-        </form>
-        <div id="supplier-result" class="supplier-result" role="status" aria-atomic="true" hidden>
-          <dl>
-            <div><dt>Buy as needed</dt><dd id="supplier-exact"></dd></div>
-            <div><dt>Buy 100 upfront</dt><dd id="supplier-bulk"></dd></div>
-          </dl>
-          <p id="supplier-comparison"></p>
-        </div>
-        <p id="supplier-example" class="supplier-result">For an order of 60 units and $350 on hand, buying as needed costs $288 and leaves $62. The box costs $360, which is $10 more than the shop has.</p>
-        <p class="supplier-note">Compare the total due now with the cash on hand. Extra units only help if the shop can use or sell them later.</p>
-      </article>
-      <nav class="academy-references" aria-label="Further reading">
-        <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements">SEC financial statement guide</a>
-        <a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator">Investor.gov compound interest calculator</a>
-        <a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification">Investor.gov diversification guide</a>
-      </nav>
-    </section>
-
-    <section class="updates-band" id="updates" aria-labelledby="updates-title">
+    <section class="band band-alt" id="updates" aria-labelledby="updates-title">
       <div class="frame updates-inner">
         <div>
+          <p class="eyebrow">Updates</p>
           <h2 id="updates-title">Development updates</h2>
-          <p>Follow tested milestones for the game and site. Check <a href="#editions">release status</a> to see what’s available to play.</p>
+          <p>Tested milestones for the game and this site, newest first.</p>
         </div>
         <ol class="update-list">
+          <li>
+            <article aria-labelledby="demo-update-title">
+              <header>
+                <time datetime="2026-12-12">December 12, 2026</time>
+                <h3 id="demo-update-title">The First Trade is playable in your browser</h3>
+              </header>
+              <p>The free demo now runs on this site. Start in the West Loop, take your first credit case and help Kiln Street Bakery with its supplier order. The site was rebuilt around it, with a dedicated player guide and Financial Academy.</p>
+              <a href="play/">Play The First Trade <span aria-hidden="true">↗</span></a>
+            </article>
+          </li>
           <li>
             <article aria-labelledby="save-update-title">
               <header>
                 <time datetime="2026-11-26">November 26, 2026</time>
                 <h3 id="save-update-title">Internal save and resume test</h3>
               </header>
-              <p>An internal browser build restored progress after a restart. The save exported by that build also restored the same game state in a desktop save test. Both editions are still in development.</p>
-              <a href="#guide">Read the player guide <span aria-hidden="true">↗</span></a>
+              <p>An internal browser build restored progress after a restart. The save exported by that build also restored the same game state in a desktop save test.</p>
+              <a href="guide.html">Read the player guide <span aria-hidden="true">↗</span></a>
             </article>
           </li>
           <li>
@@ -400,135 +251,166 @@
                 <h3 id="academy-update-title">Financial Academy and player guide</h3>
               </header>
               <p>Try three fictional exercises on cash flow, compounding and portfolio risk, each with a worked answer. The player guide explains the two editions and the planned save transfer process.</p>
-              <a href="#academy">Try the exercises <span aria-hidden="true">↗</span></a>
-            </article>
-          </li>
-          <li>
-            <article aria-labelledby="site-update-title">
-              <header>
-                <time datetime="2026-11-26">November 26, 2026</time>
-                <h3 id="site-update-title">Website foundation</h3>
-              </header>
-              <p>The first site update introduced the game, the two planned editions and a player FAQ. The illustration on the home page is original concept art.</p>
-              <a href="#game">Read about the game <span aria-hidden="true">↗</span></a>
+              <a href="academy.html">Try the exercises <span aria-hidden="true">↗</span></a>
             </article>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="frame support" id="engineering" aria-labelledby="engineering-title">
-      <div class="section-intro">
-        <h2 id="engineering-title">Engineering notes</h2>
-        <p>A development case study on connecting a fictional economy to the decisions a player makes during one life.</p>
+    <section class="band" id="engineering" aria-labelledby="engineering-title">
+      <div class="frame">
+        <div class="section-intro">
+          <p class="eyebrow">Engineering</p>
+          <h2 id="engineering-title">Engineering notes</h2>
+          <p>How a fictional economy connects to the decisions a player makes during one life.</p>
+        </div>
+        <div class="support-grid">
+          <article>
+            <h3>Career decisions meet the ledger</h3>
+            <p>Passing a financial case earns income. Repeated strong work can raise the rate for later cases. The household uses that same checking balance for rent, utilities and routine expenses. Failed payments become balances the player can settle later.</p>
+          </article>
+          <article>
+            <h3>A world that keeps its state</h3>
+            <p>The clock drives resident schedules as well as household bills. In an internal browser check, the player closed the session, resumed the same universe and exported a save that the desktop build could restore.</p>
+          </article>
+          <article>
+            <h3>Project ownership and verification</h3>
+            <p>Klord Fernandez Cayetano leads the product direction and creative decisions. AI assisted engineering is used to develop and test the implementation. Every website change runs automated smoke and browser checks before it goes live.</p>
+            <a href="#updates">Read verified milestones <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+        <p class="band-note">The First Trade is available now. The full game is still in development.</p>
       </div>
-      <div class="support-grid">
-        <article>
-          <h3>Career decisions meet the ledger</h3>
-          <p>Passing an internal financial case earns income. Repeated strong work can raise the rate for later cases. The household uses that same checking balance for rent, utilities and routine expenses. Failed payments become balances the player can settle later.</p>
-        </article>
-        <article>
-          <h3>A world that keeps its state</h3>
-          <p>The clock drives resident schedules as well as household bills. The internal build was tested for replay and save recovery. In a browser check, the player closed the session, resumed the same universe and exported a save that the desktop store could restore.</p>
-        </article>
-        <article>
-          <h3>Project ownership and verification</h3>
-          <p>Klord Fernandez Cayetano leads the product direction and creative decisions. AI-assisted engineering is used to develop and test the implementation. Website pull requests run smoke and browser checks before merging.</p>
-          <a href="#updates">Read verified milestones <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
-      <p>These results describe internal milestones. Both game editions are still in development.</p>
     </section>
 
-    <section class="faq-band" id="faq" aria-labelledby="faq-title">
+    <section class="band band-alt" id="faq" aria-labelledby="faq-title">
       <div class="frame faq-inner">
         <div>
           <p class="eyebrow">FAQ</p>
           <h2 id="faq-title">Before you start.</h2>
-          <p>For players following the project’s development.</p>
+          <p>Quick answers for new players.</p>
         </div>
         <div class="questions">
           <details>
-            <summary>Can I play or download the game now?</summary>
-            <p>Neither edition has been released. The <a href="#editions">release status</a> section will link to each edition when it is publicly available.</p>
+            <summary>Can I play the game now?</summary>
+            <p>Yes. The First Trade is free to play in a desktop browser. Open the <a href="play/">play page</a> and choose Start. The full game, Life on a Margin, is still in development.</p>
           </details>
           <details>
-            <summary>When will it come out, and what will it cost?</summary>
-            <p>There are no release dates yet. The First Trade is planned as a free browser demo. The price of the downloadable game has not been announced. Dates will be posted in <a href="#updates">development updates</a> once a build is verified.</p>
+            <summary>When will the full game come out, and what will it cost?</summary>
+            <p>There is no release date or price for the full game yet. The First Trade is free. Dates will be posted in <a href="#updates">development updates</a>.</p>
           </details>
           <details>
             <summary>Who is making it?</summary>
             <p>Life on a Margin is created by Klord Fernandez Cayetano, who leads the product direction and creative decisions. The <a href="#engineering">engineering notes</a> explain how the game is built and tested.</p>
           </details>
           <details>
-            <summary>Which devices will be supported?</summary>
-            <p>The First Trade is intended for supported desktop browsers, with Windows prioritized for the downloadable game. This website works on smaller screens. Game compatibility and controls will be published after testing.</p>
+            <summary>Which devices are supported?</summary>
+            <p>The First Trade runs in current desktop browsers and is played with a keyboard. Phones and tablets can open this site, but the demo is built for a computer. Windows comes first for the full game.</p>
           </details>
           <details>
-            <summary>Will I be able to take a demo save into the game?</summary>
-            <p>Save export and transfer are planned. The <a href="#save-backups">save backup and recovery guide</a> describes the steps tested internally. Compatibility will be confirmed with the released editions.</p>
+            <summary>Will I be able to take a demo save into the full game?</summary>
+            <p>Save transfer is planned. The <a href="guide.html#save-backups">save backup and recovery guide</a> describes the steps tested so far.</p>
           </details>
           <details>
             <summary>What can I use with a keyboard or reduced motion?</summary>
-            <p>This site uses keyboard-accessible navigation and expandable questions, with no autoplay media. Information about game controls and accessibility will be published after testing.</p>
+            <p>This site works with a keyboard, follows your reduced motion setting and plays no sound or video on its own. The demo only loads when you choose Start.</p>
           </details>
           <details>
             <summary>Is this financial advice?</summary>
-            <p>The game uses fictional scenarios for learning and entertainment. Market outcomes and assignments are part of the simulation.</p>
+            <p>No. The game uses fictional scenarios for learning and entertainment. Market outcomes and assignments are part of the simulation.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="frame factsheet" id="fact-sheet" aria-labelledby="fact-sheet-title">
-      <div class="section-intro">
-        <p class="eyebrow">Fact sheet</p>
-        <h2 id="fact-sheet-title">The game at a glance</h2>
-        <p>Short facts for players, writers and anyone following development. Each one reflects the current build.</p>
+    <section class="band" id="fact-sheet" aria-labelledby="fact-sheet-title">
+      <div class="frame">
+        <div class="section-intro">
+          <p class="eyebrow">Fact sheet</p>
+          <h2 id="fact-sheet-title">The game at a glance</h2>
+          <p>Short facts for players, writers and anyone following development.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Genre</dt><dd>Open world financial career and life simulation RPG</dd></div>
+          <div><dt>Setting</dt><dd>Chicago, starting in the West Loop</dd></div>
+          <div><dt>Editions</dt><dd>The First Trade, a free browser demo, and Life on a Margin, a downloadable game</dd></div>
+          <div><dt>Platforms</dt><dd>Desktop browsers for the demo; Windows first for the game</dd></div>
+          <div><dt>Status</dt><dd>The First Trade is available now. Life on a Margin is in development.</dd></div>
+          <div><dt>Creator</dt><dd>Klord Fernandez Cayetano</dd></div>
+          <div><dt>Art</dt><dd>Images labeled “In game capture” come from the playable build. Concept illustrations are labeled “Original concept art,” and layout diagrams “Website illustration.”</dd></div>
+        </dl>
       </div>
-      <dl class="facts">
-        <div><dt>Genre</dt><dd>Open-world financial career and life simulation RPG</dd></div>
-        <div><dt>Setting</dt><dd>Chicago, starting in the West Loop</dd></div>
-        <div><dt>Editions</dt><dd>The First Trade, a free browser demo, and Life on a Margin, a downloadable game</dd></div>
-        <div><dt>Platforms</dt><dd>Desktop browsers for the demo; Windows first for the game</dd></div>
-        <div><dt>Status</dt><dd>In development, no release dates yet</dd></div>
-        <div><dt>Creator</dt><dd>Klord Fernandez Cayetano</dd></div>
-        <div><dt>Art</dt><dd>Gameplay captures are labeled “Development gameplay.” Concept illustrations are labeled “Original concept art,” and layout diagrams “Website illustration.”</dd></div>
-      </dl>
     </section>
 
-    <section class="frame support" id="support" aria-labelledby="support-title">
-      <div class="section-intro">
-        <h2 id="support-title">Help with the site</h2>
-        <p>Use these checks if you have trouble reading, navigating or finding the current release status.</p>
-      </div>
-      <div class="support-grid">
-        <article>
-          <h3>Navigation and answers</h3>
-          <p>The navigation links scroll to sections on this page. To skip the header with a keyboard, press Tab once from the top and select “Skip to content.” Use Enter or Space on a focused FAQ or Academy question to toggle the answer.</p>
-          <a href="#faq">Go to the FAQ <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>Images and text</h3>
-          <p>Reload if an image fails to appear. The concept illustration has a text description, and the Academy exercises work without JavaScript. Use your browser’s zoom controls to enlarge text.</p>
-          <a href="#academy">Go to the Academy <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>Play and download availability</h3>
-          <p>Check release status for official play and download links. We’ll list verified browsers, systems and save compatibility there when builds are available.</p>
-          <a href="#editions">Check release status <span aria-hidden="true">↗</span></a>
-        </article>
+    <section class="band band-alt" id="support" aria-labelledby="support-title">
+      <div class="frame">
+        <div class="section-intro">
+          <p class="eyebrow">Support</p>
+          <h2 id="support-title">Help with the site</h2>
+          <p>Quick fixes if something will not load or is hard to read.</p>
+        </div>
+        <div class="support-grid">
+          <article>
+            <h3>Starting the demo</h3>
+            <p>Use a current desktop browser such as Chrome, Edge, Firefox or Safari. If the game screen stays black, reload the play page and choose Start again. Your progress is saved in the browser you play in.</p>
+            <a href="play/">Open the play page <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <h3>Navigation and answers</h3>
+            <p>Press Tab once from the top of any page and choose “Skip to content” to skip the header. Use Enter or Space on a focused question to open its answer.</p>
+            <a href="#faq">Go to the FAQ <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <h3>Images and text</h3>
+            <p>Reload if an image fails to appear. Every image has a text description, and the Academy exercises work without JavaScript. Use your browser’s zoom controls to enlarge text.</p>
+            <a href="academy.html">Go to the Academy <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="frame">
-      <p class="footer-title">Life on a Margin</p>
-      <p>Created by Klord Fernandez Cayetano.</p>
-      <a href="#fact-sheet">Fact sheet</a>
-      <a href="#support">Site help</a>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="./" aria-label="Life on a Margin, home">
+            <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Life on a Margin</span>
+          </a>
+          <p>An open world financial career and life simulation set in Chicago. Created by Klord Fernandez Cayetano.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-play">
+          <h2 id="footer-play">Play</h2>
+          <ul>
+            <li><a href="play/">Play The First Trade</a></li>
+            <li><a href="editions/first-trade.html">Browser demo details</a></li>
+            <li><a href="editions/life-on-a-margin.html">Downloadable game details</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-learn">
+          <h2 id="footer-learn">Learn</h2>
+          <ul>
+            <li><a href="guide.html">Player guide</a></li>
+            <li><a href="guide.html#save-backups">Save backups</a></li>
+            <li><a href="academy.html">Financial Academy</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-studio">
+          <h2 id="footer-studio">Studio</h2>
+          <ul>
+            <li><a href="#updates">Development updates</a></li>
+            <li><a href="#engineering">Engineering notes</a></li>
+            <li><a href="#fact-sheet">Fact sheet</a></li>
+            <li><a href="#support">Site help</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Klord Fernandez Cayetano. All rights reserved.</p>
+        <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
     </div>
   </footer>
 </body>

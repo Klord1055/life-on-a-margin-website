@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Play The First Trade | Life on a Margin</title>
+  <meta name="description" content="Play The First Trade, the free Life on a Margin browser demo set in Chicago's West Loop. No account or download needed.">
+  <meta name="theme-color" content="#070c17">
+  <link rel="canonical" href="https://klord1055.github.io/life-on-a-margin-website/play/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Life on a Margin">
+  <meta property="og:title" content="Play The First Trade | Life on a Margin">
+  <meta property="og:description" content="Play The First Trade, the free Life on a Margin browser demo set in Chicago's West Loop. No account or download needed.">
+  <meta property="og:url" content="https://klord1055.github.io/life-on-a-margin-website/play/">
+  <meta property="og:image" content="https://klord1055.github.io/life-on-a-margin-website/assets/captures/west-loop-street.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../play/play.js" defer></script>
+  <script src="../site-menu.js" defer></script>
+  <script src="../site-motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="../" aria-label="Life on a Margin, home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Life on a Margin</span>
+      </a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="../#game">The game</a>
+        <a href="../#editions">Editions</a>
+        <a href="../guide.html">Player guide</a>
+        <a href="../academy.html">Academy</a>
+        <a href="../#updates">Updates</a>
+        <a href="../#faq">FAQ</a>
+      </nav>
+      <a class="nav-play" href="../play/" aria-current="page">Play free</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top" aria-labelledby="page-title">
+      <div class="frame">
+        <p class="eyebrow">Free browser demo</p>
+        <h1 id="page-title">The First Trade</h1>
+        <p class="lead">Your career starts in Chicago’s West Loop. Free to play here in your browser, with no account and nothing to install.</p>
+      </div>
+    </section>
+
+    <section class="band-tight" aria-labelledby="play-title">
+      <div class="frame">
+        <h2 id="play-title" class="visually-hidden">Play the demo</h2>
+        <div class="play-stage" data-state="idle" data-src="game/index.html">
+          <img class="pixel" src="../assets/captures/west-loop-street.webp" alt="" width="1816" height="648">
+          <div class="play-start">
+            <button class="button button-primary" id="play-start" type="button" hidden><span class="play-glyph" aria-hidden="true"></span> Start The First Trade</button>
+            <p class="play-loading">Loading the West Loop</p>
+            <p>The game loads when you press Start. Sound plays once the game begins.</p>
+            <noscript><p>The demo needs JavaScript. <a href="game/index.html">Open the game on its own page</a>.</p></noscript>
+          </div>
+        </div>
+        <p class="device-note" id="device-note" hidden>You’re on a touch screen. The First Trade is played with a keyboard, so it works best on a computer.</p>
+        <div class="play-toolbar">
+          <p id="play-status" role="status">Ready to play.</p>
+          <div class="hero-actions">
+            <button class="button button-secondary" id="play-fullscreen" type="button" disabled>Full screen</button>
+            <a class="button button-secondary" href="game/index.html">Open in its own tab</a>
+          </div>
+        </div>
+
+        <div class="play-grid">
+          <article aria-labelledby="controls-title">
+            <h2 id="controls-title">Controls</h2>
+            <dl class="play-meta">
+              <div><dt>Move</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows</dd></div>
+              <div><dt>Interact</dt><dd><kbd>E</kbd> near a place or person</dd></div>
+            </dl>
+          </article>
+          <article aria-labelledby="progress-title">
+            <h2 id="progress-title">Your progress</h2>
+            <p>Progress is saved in this browser on this device. Play in the same browser to continue, and see the <a href="../guide.html#save-backups">save guide</a> to keep a backup.</p>
+          </article>
+          <article aria-labelledby="first-title">
+            <h2 id="first-title">First time here?</h2>
+            <p>Read <a href="../guide.html#first-session">your first session</a> for a short walkthrough, then practice the money decisions in the <a href="../academy.html">Financial Academy</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="../" aria-label="Life on a Margin, home">
+            <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Life on a Margin</span>
+          </a>
+          <p>An open world financial career and life simulation set in Chicago. Created by Klord Fernandez Cayetano.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-play">
+          <h2 id="footer-play">Play</h2>
+          <ul>
+            <li><a href="../play/">Play The First Trade</a></li>
+            <li><a href="../editions/first-trade.html">Browser demo details</a></li>
+            <li><a href="../editions/life-on-a-margin.html">Downloadable game details</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-learn">
+          <h2 id="footer-learn">Learn</h2>
+          <ul>
+            <li><a href="../guide.html">Player guide</a></li>
+            <li><a href="../guide.html#save-backups">Save backups</a></li>
+            <li><a href="../academy.html">Financial Academy</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-studio">
+          <h2 id="footer-studio">Studio</h2>
+          <ul>
+            <li><a href="../#updates">Development updates</a></li>
+            <li><a href="../#engineering">Engineering notes</a></li>
+            <li><a href="../#fact-sheet">Fact sheet</a></li>
+            <li><a href="../#support">Site help</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Klord Fernandez Cayetano. All rights reserved.</p>
+        <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
