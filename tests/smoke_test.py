@@ -285,6 +285,23 @@ class SiteSmokeTest(unittest.TestCase):
             total += self._local_asset(ROOT / "index.html", asset).stat().st_size
         self.assertLess(total / 1024, HOME_BUDGET_KB)
 
+    def test_missing_pages_get_a_way_back(self):
+        """GitHub Pages serves 404.html at any depth, so every link starts at the site root."""
+        page = Page()
+        html = (ROOT / "404.html").read_text(encoding="utf-8")
+        page.feed(html)
+        self.assertIn('name="robots" content="noindex"', html)
+        for target in page.links + page.assets:
+            with self.subTest(target=target):
+                if target.startswith("#"):
+                    self.assertIn(target[1:], page.ids)
+                    continue
+                self.assertTrue(target.startswith("/life-on-a-margin-website/"), target)
+                path = ROOT / unquote(urlsplit(target).path).removeprefix("/life-on-a-margin-website/")
+                if target.endswith("/") or not path.suffix:
+                    path = path / "index.html"
+                self.assertTrue(path.exists(), target)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

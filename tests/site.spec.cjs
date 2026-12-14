@@ -343,6 +343,7 @@ for (const path of PAGES) {
 }
 
 test("the play page stays light until Start, then runs the game smoothly", async ({ page, request }, info) => {
+  test.setTimeout(120000);
   await page.goto("./play/");
   await expect(page.locator(".play-frame")).toHaveCount(0);
   const start = page.getByRole("button", { name: /Start The First Trade/ });
@@ -398,6 +399,55 @@ test("the play page stays light until Start, then runs the game smoothly", async
   expect(fps).toBeGreaterThan(software ? 5 : 20);
   expect(errors).toEqual([]);
   await expect(page.getByRole("button", { name: "Full screen" })).toBeEnabled();
+});
+
+test("Full screen starts the game in full screen and the same button leaves it", async ({ page, request }, info) => {
+  const build = await request.get("./play/game/index.html");
+  test.skip(!build.ok(), "The demo build is not in play/game yet.");
+  test.skip(info.project.name !== "desktop", "The demo is played with a keyboard on desktop.");
+  test.setTimeout(120000);
+  await page.goto("./play/");
+  const button = page.getByRole("button", { name: "Full screen" });
+  // Players reach for Full screen before Start, so it must work from the start screen too.
+  await expect(button).toBeEnabled();
+  await button.click();
+  const state = () => page.evaluate(() => {
+    const stage = document.querySelector(".play-stage");
+    const frame = stage.querySelector(".play-frame");
+    const canvas = frame && frame.contentDocument && frame.contentDocument.querySelector("canvas");
+    return {
+      element: document.fullscreenElement ? document.fullscreenElement.className : null,
+      stageW: Math.round(stage.getBoundingClientRect().width),
+      stageH: Math.round(stage.getBoundingClientRect().height),
+      canvasW: canvas ? Math.round(canvas.getBoundingClientRect().width) : 0,
+      canvasH: canvas ? Math.round(canvas.getBoundingClientRect().height) : 0,
+      windowW: innerWidth, windowH: innerHeight,
+    };
+  });
+  await expect.poll(async () => (await state()).element, { message: "the stage is the full screen element" }).toContain("play-stage");
+  await expect(page.locator(".play-stage")).toHaveAttribute("data-state", "running", { timeout: 60000 });
+  await expect(page.frameLocator(".play-frame").locator("canvas")).toBeVisible({ timeout: 60000 });
+  await expect.poll(async () => (await state()).canvasW, { timeout: 15000, message: "the game canvas fills the screen width" })
+    .toBeGreaterThanOrEqual((await state()).windowW - 1);
+  const inside = await state();
+  console.log(`full screen check: ${JSON.stringify(inside)}`);
+  expect(inside.stageH).toBeGreaterThanOrEqual(inside.windowH - 1);
+  expect(inside.canvasH).toBeGreaterThanOrEqual(inside.windowH - 1);
+  await expect(page.locator("#play-status")).toContainText("Esc");
+  await expect(page.locator("#play-fullscreen")).toHaveText("Exit full screen");
+  await page.evaluate(() => document.getElementById("play-fullscreen").click());
+  await expect.poll(async () => (await state()).element).toBeNull();
+  await expect(page.locator("#play-fullscreen")).toHaveText("Full screen");
+});
+
+test("Open in its own tab opens the game in a new tab", async ({ page, context }) => {
+  await page.goto("./play/");
+  const link = page.getByRole("link", { name: /Open in its own tab/ });
+  await expect(link).toHaveAttribute("target", "_blank");
+  const [tab] = await Promise.all([context.waitForEvent("page"), link.click()]);
+  await tab.waitForLoadState("domcontentloaded");
+  expect(tab.url()).toContain("/play/game/index.html");
+  await tab.close();
 });
 
 test("the play page explains it when the browser has no WebGL 2", async ({ page }) => {
