@@ -232,7 +232,7 @@ test("the first session walkthrough links into the Academy", async ({ page }) =>
   await expect(page).toHaveURL(/#first-session$/);
   const walkthrough = page.getByRole("region", { name: "Your first session" });
   await expect(walkthrough).toBeInViewport();
-  await expect(walkthrough.getByRole("listitem")).toHaveCount(5);
+  await expect(walkthrough.getByRole("listitem")).toHaveCount(7);
   await walkthrough.getByRole("link", { name: "Compare saving with paying down a loan" }).click();
   await expect(page).toHaveURL(/\/academy\.html#payday-lesson$/);
   const choices = page.getByRole("article", { name: "A payday decision" });
