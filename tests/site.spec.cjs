@@ -317,9 +317,11 @@ test("scrolling the home page reveals every section", async ({ page }) => {
     await page.evaluate((top) => window.scrollTo(0, top), y);
     await page.waitForTimeout(60);
   }
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(1200);
-  const hidden = await page.locator(".reveal:not(.is-visible)").count();
-  expect(hidden).toBe(0);
+  const hidden = await page.locator(".reveal:not(.is-visible)").evaluateAll((nodes) =>
+    nodes.map((node) => `${node.tagName.toLowerCase()}.${[...node.classList].join(".")}`));
+  expect(hidden, "sections still hidden after scrolling to the bottom").toEqual([]);
   await expect(page.locator(".site-header")).toHaveClass(/is-solid/);
 });
 
