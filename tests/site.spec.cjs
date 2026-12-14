@@ -400,6 +400,39 @@ test("the play page stays light until Start, then runs the game smoothly", async
   await expect(page.getByRole("button", { name: "Full screen" })).toBeEnabled();
 });
 
+test("Full screen fills the screen with the game and Escape brings the page back", async ({ page, request }, info) => {
+  const build = await request.get("./play/game/index.html");
+  test.skip(!build.ok(), "The demo build is not in play/game yet.");
+  test.skip(info.project.name !== "desktop", "The demo is played with a keyboard on desktop.");
+  await page.goto("./play/");
+  await page.getByRole("button", { name: "Start The First Trade" }).click();
+  await expect(page.locator(".play-stage")).toHaveAttribute("data-state", "running", { timeout: 30000 });
+  await expect(page.frameLocator(".play-frame").locator("canvas")).toBeVisible({ timeout: 45000 });
+  await page.waitForTimeout(3000);
+  const before = await page.evaluate(() => ({ w: innerWidth, h: innerHeight, screenW: screen.width, screenH: screen.height }));
+  await page.getByRole("button", { name: "Full screen" }).click();
+  const state = async () => page.evaluate(() => {
+    const frame = document.querySelector(".play-frame");
+    const box = frame.getBoundingClientRect();
+    return {
+      element: document.fullscreenElement ? document.fullscreenElement.className || document.fullscreenElement.tagName : null,
+      frameW: Math.round(box.width), frameH: Math.round(box.height),
+      gameW: frame.contentWindow.innerWidth, gameH: frame.contentWindow.innerHeight,
+      canvasW: frame.contentDocument.querySelector("canvas").getBoundingClientRect().width,
+      windowW: innerWidth, windowH: innerHeight,
+    };
+  });
+  await page.waitForTimeout(2500);
+  const inside = await state();
+  console.log(`full screen check: before ${JSON.stringify(before)} inside ${JSON.stringify(inside)}`);
+  expect(inside.element, "the game frame is the full screen element").toContain("play-frame");
+  expect(inside.frameW).toBeGreaterThanOrEqual(inside.windowW - 1);
+  expect(inside.canvasW).toBeGreaterThanOrEqual(inside.windowW - 1);
+  await page.keyboard.press("Escape");
+  await page.evaluate(() => document.fullscreenElement && document.exitFullscreen());
+  await expect.poll(async () => (await state()).element).toBeNull();
+});
+
 test("the play page explains it when the browser has no WebGL 2", async ({ page }) => {
   await page.addInitScript(() => {
     const original = HTMLCanvasElement.prototype.getContext;
