@@ -440,6 +440,60 @@ test("Full screen starts the game in full screen and the same button leaves it",
   await expect(page.locator("#play-fullscreen")).toHaveText("Full screen");
 });
 
+test("on a phone the game fills the screen and takes taps with nothing in the way", async ({ page, request }, info) => {
+  test.setTimeout(120000);
+  test.skip(info.project.name === "desktop", "Touch is checked on the phone and tablet sizes.");
+  const build = await request.get("./play/game/index.html");
+  test.skip(!build.ok(), "The demo build is not in play/game yet.");
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("./play/");
+  if (info.project.name === "mobile") {
+    await expect(page.locator("#device-note")).toBeVisible();
+    await expect(page.locator("#device-note")).toContainText("Use");
+  }
+  await page.getByRole("button", { name: /Start The First Trade/ }).tap();
+  await expect(page.locator(".play-stage")).toHaveAttribute("data-state", "running", { timeout: 30000 });
+  const frame = page.frameLocator(".play-frame");
+  await expect(frame.locator("canvas")).toBeVisible({ timeout: 45000 });
+  await page.waitForTimeout(3000);
+
+  const viewport = page.viewportSize();
+  const box = await page.locator(".play-stage").boundingBox();
+  const phoneLayout = await page.evaluate(() => matchMedia("(pointer: coarse), (max-width: 640px)").matches);
+  console.log(`touch check (${info.project.name}): ${JSON.stringify({ viewport, box, phoneLayout })}`);
+  if (phoneLayout) {
+    // The stage grows to the screen below the header and is scrolled fully into view.
+    expect(box.height).toBeGreaterThan(viewport.height * 0.8);
+    expect(box.y).toBeGreaterThanOrEqual(-1);
+    expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1);
+  }
+
+  // Nothing on the page sits over the game, and inside it the canvas is what a tap lands on.
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const topElement = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.className, [cx, cy]);
+  expect(topElement).toContain("play-frame");
+  const game = page.frames().find((f) => f.url().includes("/play/game/"));
+  const inside = await game.evaluate(() => {
+    const hit = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    window.__taps = [];
+    for (const type of ["pointerdown", "touchstart"]) {
+      window.addEventListener(type, (event) => window.__taps.push(`${type}:${event.pointerType || "touch"}:${event.target.tagName}`), true);
+    }
+    return hit ? hit.tagName : null;
+  });
+  expect(inside).toBe("CANVAS");
+  await page.touchscreen.tap(cx, cy);
+  await expect.poll(() => game.evaluate(() => window.__taps.join(" "))).toMatch(/touchstart:touch:CANVAS|pointerdown:touch:CANVAS/);
+
+  // A drawn frame compresses far larger than a blank one, which shows the game is painting the screen.
+  const shot = await page.locator(".play-frame").screenshot();
+  expect(shot.length).toBeGreaterThan(15000);
+  await expectNoSidewaysScroll(page);
+  expect(errors).toEqual([]);
+});
+
 test("Open in its own tab opens the game in a new tab", async ({ page, context }) => {
   await page.goto("./play/");
   const link = page.getByRole("link", { name: /Open in its own tab/ });
