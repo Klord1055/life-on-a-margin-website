@@ -300,6 +300,7 @@ test.describe("without JavaScript", () => {
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("content shows at once with no hidden reveals", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("./");
     const calm = await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     expect(calm, "the browser reports reduced motion").toBe(true);
