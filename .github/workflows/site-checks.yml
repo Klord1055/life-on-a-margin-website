@@ -30,7 +30,17 @@ jobs:
       # in one run. Any failing step still fails the job.
       - if: ${{ !cancelled() }}
         run: npm ci
+      # Browser install retries, and drops the runner's optional Microsoft apt source
+      # if apt refuses it, so a third party package mirror outage can't fail the checks.
       - if: ${{ !cancelled() }}
-        run: npx playwright install --with-deps chromium
+        name: Install Chromium for the browser checks
+        run: |
+          for attempt in 1 2 3; do
+            npx playwright install --with-deps chromium && exit 0
+            echo "::warning::Browser install failed on attempt $attempt, retrying without the Microsoft apt source"
+            sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+            sleep 15
+          done
+          exit 1
       - if: ${{ !cancelled() }}
         run: npm test
