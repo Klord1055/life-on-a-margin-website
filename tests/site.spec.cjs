@@ -4,6 +4,10 @@ const { source: axeSource } = require("axe-core");
 const PAGES = ["./", "./guide.html", "./academy.html", "./play/", "./editions/first-trade.html", "./editions/life-on-a-margin.html"];
 
 async function expectNoAccessibilityViolations(page) {
+  // Scan the settled page: finish every scroll reveal and entry animation first,
+  // so contrast is measured on what a visitor reads, not on a half faded frame.
+  await page.evaluate(() => document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-visible")));
+  await page.waitForTimeout(1300);
   await page.addScriptTag({ content: axeSource });
   const violations = await page.evaluate(async () => {
     const result = await window.axe.run({
@@ -37,7 +41,12 @@ test("every page loads its fonts, images and scripts without errors", async ({ p
     const fonts = await page.evaluate(() => ["Big Shoulders Display", "Inter", "Pixelify Sans"].map((name) => document.fonts.check(`16px "${name}"`)));
     expect(fonts, path).toEqual([true, true, true]);
     for (const image of await page.locator("main img").all()) {
-      await image.scrollIntoViewIfNeeded();
+      if (await image.isVisible()) {
+        await image.scrollIntoViewIfNeeded();
+      } else {
+        // Images in a closed tab panel load on demand; load them here to prove the file exists.
+        await image.evaluate((node) => { node.loading = "eager"; });
+      }
       await expect(image).not.toHaveJSProperty("naturalWidth", 0);
     }
     await expectNoSidewaysScroll(page);
@@ -78,6 +87,7 @@ test("main navigation reaches every section and page", async ({ page }) => {
     if (String(target).includes("#")) {
       await expect(page.locator(String(target).match(/#\w+/)[0])).toBeInViewport();
     } else {
+      await openMenuIfCollapsed(page);
       await expect(nav.getByRole("link", { name: label, exact: true })).toHaveAttribute("aria-current", "page");
       await page.goto("./");
     }
@@ -291,7 +301,9 @@ test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("content shows at once with no hidden reveals", async ({ page }) => {
     await page.goto("./");
-    await page.mouse.wheel(0, 4000);
+    const calm = await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    expect(calm, "the browser reports reduced motion").toBe(true);
+    await page.evaluate(() => window.scrollTo(0, 4000));
     await expect(page.locator(".reveal")).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Development updates" })).toBeVisible();
   });

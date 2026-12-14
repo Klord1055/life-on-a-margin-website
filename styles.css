@@ -57,6 +57,7 @@ dd { margin: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .payday-choices dd, .supplier-result dd, .supplier-fields input, .compare-table td, .stat strong { font-variant-numeric: tabular-nums; }
 img { max-width: 100%; height: auto; display: block; }
+[hidden] { display: none !important; }
 .pixel { image-rendering: pixelated; }
 h1, h2, h3, h4 { margin: 0; line-height: 1.1; text-wrap: balance; }
 h1, h2 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: .94; }
