@@ -23,6 +23,12 @@
     return stage.querySelector(".play-frame");
   }
 
+  const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  // Says how to leave full screen whenever the stage fills the screen, even if the game finishes loading after.
+  const runningMessage = () => fullscreenElement() === stage
+    ? "Full screen. Press Esc to leave."
+    : "The First Trade is running. Click the game if the keyboard stops responding.";
+
   function launch() {
     if (stage.dataset.state !== "idle") return;
     if (!supportsWebGL2()) {
@@ -42,7 +48,7 @@
     game.src = stage.dataset.src;
     game.addEventListener("load", () => {
       stage.dataset.state = "running";
-      status.textContent = "The First Trade is running. Click the game if the keyboard stops responding.";
+      status.textContent = runningMessage();
       game.focus();
     }, { once: true });
     stage.appendChild(game);
@@ -52,7 +58,6 @@
 
   // Full screen works before and after Start: it fills the screen with the stage,
   // which holds the start screen and then the game, and starts the game if needed.
-  const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
   const canFullscreen = Boolean(stage.requestFullscreen || stage.webkitRequestFullscreen);
   if (!canFullscreen) {
     fullscreen.hidden = true;
@@ -79,8 +84,7 @@
       const on = fullscreenElement() === stage;
       stage.classList.toggle("is-fullscreen", on);
       fullscreen.textContent = on ? "Exit full screen" : "Full screen";
-      if (on) status.textContent = "Full screen. Press Esc to leave.";
-      else if (stage.dataset.state === "running") status.textContent = "The First Trade is running. Click the game if the keyboard stops responding.";
+      if (on || stage.dataset.state === "running") status.textContent = runningMessage();
       if (frame()) frame().focus();
     };
     document.addEventListener("fullscreenchange", changed);
