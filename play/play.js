@@ -41,6 +41,10 @@
     }
     stage.dataset.state = "loading";
     status.textContent = "Loading The First Trade.";
+    // On a phone the stage grows to the screen height, so bring all of it into view.
+    if (window.matchMedia("(pointer: coarse), (max-width: 640px)").matches && !fullscreenElement()) {
+      stage.scrollIntoView({ block: "start" });
+    }
     const game = document.createElement("iframe");
     game.className = "play-frame";
     game.title = "The First Trade";

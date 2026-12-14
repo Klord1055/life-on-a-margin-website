@@ -480,6 +480,11 @@ details > p { color: var(--mist); }
 
 /* Motion. Only runs when the visitor allows motion and JavaScript has started,
    so every section is visible without it. */
+/* Touch screens and phones: once the game starts, the stage fills the screen below the header,
+   so the game's own phone layout, Use button and keyboard have room. */
+@media (pointer: coarse), (max-width: 640px) {
+  .play-stage:not(.is-fullscreen)[data-state="loading"], .play-stage:not(.is-fullscreen)[data-state="running"] { aspect-ratio: auto; height: calc(100svh - var(--nav-h) - 32px); min-height: 300px; border-radius: 14px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
