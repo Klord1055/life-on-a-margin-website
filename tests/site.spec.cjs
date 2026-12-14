@@ -387,3 +387,18 @@ test("the play page stays light until Start, then runs the game smoothly", async
   expect(errors).toEqual([]);
   await expect(page.getByRole("button", { name: "Full screen" })).toBeEnabled();
 });
+
+test("the play page explains it when the browser has no WebGL 2", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+      return kind === "webgl2" ? null : original.call(this, kind, ...rest);
+    };
+  });
+  await page.goto("./play/");
+  await page.getByRole("button", { name: /Start The First Trade/ }).click();
+  await expect(page.locator(".play-stage")).toHaveAttribute("data-state", "unsupported");
+  await expect(page.locator(".play-frame")).toHaveCount(0);
+  await expect(page.locator("#play-status")).toContainText("needs WebGL 2");
+  await expect(page.getByRole("button", { name: /Start The First Trade/ })).toBeHidden();
+});

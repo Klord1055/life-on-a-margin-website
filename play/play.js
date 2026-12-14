@@ -11,12 +11,28 @@
 
   if (window.matchMedia("(hover: none) and (pointer: coarse)").matches && note) note.hidden = false;
 
+  function supportsWebGL2() {
+    try {
+      return Boolean(document.createElement("canvas").getContext("webgl2"));
+    } catch (error) {
+      return false;
+    }
+  }
+
   function frame() {
     return stage.querySelector(".play-frame");
   }
 
   start.addEventListener("click", () => {
     if (stage.dataset.state !== "idle") return;
+    if (!supportsWebGL2()) {
+      stage.dataset.state = "unsupported";
+      const message = "This browser can't run The First Trade yet. It needs WebGL 2: try the latest Chrome, Edge, Firefox or Safari with hardware acceleration turned on.";
+      const hint = stage.querySelector(".play-start p");
+      if (hint) hint.textContent = message;
+      status.textContent = message;
+      return;
+    }
     stage.dataset.state = "loading";
     status.textContent = "Loading The First Trade.";
     const game = document.createElement("iframe");
