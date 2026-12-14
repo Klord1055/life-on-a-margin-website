@@ -191,8 +191,8 @@ test("old links to the home page guide and Academy sections still arrive", async
 test("FAQ answers open and close with the keyboard", async ({ page }) => {
   await page.goto("./#faq");
   for (const [label, answer] of [
-    ["Can I play the game now?", /free to play in a desktop browser/],
-    ["Which devices are supported?", /played with a keyboard/],
+    ["Can I play the game now?", /free to play in your browser/],
+    ["Which devices are supported?", /with touch on a phone or tablet/],
     ["Will I be able to take a demo save into the full game?", /Save transfer is planned/],
     ["What can I use with a keyboard or reduced motion?", /follows your reduced motion setting/],
     ["Is this financial advice?", /fictional scenarios/]
