@@ -172,7 +172,7 @@ class SiteSmokeTest(unittest.TestCase):
 
     def test_engineering_notes_cite_verifiable_scope(self):
         self.assertIn('id="engineering-title"', self.html)
-        self.assertIn("Klord Fernandez Cayetano leads the product direction", self.html)
+        self.assertIn("developer leads the product direction", self.html)
         self.assertIn("The full game is still in development.", self.html)
 
     def test_assets_exist_and_have_text_alternatives(self):
@@ -209,6 +209,14 @@ class SiteSmokeTest(unittest.TestCase):
             for image in page.images:
                 with self.subTest(page=str(path.relative_to(ROOT)), src=image["src"]):
                     self.assertNotRegex(image["src"], r"gameplay/|west-loop-street|market-at-dusk|kiln-street-bakery\.webp")
+
+    def test_pages_credit_the_game_not_a_person(self):
+        """The developer is credited on GitHub only; site pages carry the game's name."""
+        for path, page in self.pages.items():
+            text = path.read_text(encoding="utf-8")
+            with self.subTest(page=str(path.relative_to(ROOT))):
+                self.assertNotRegex(text, r"(?i)fernandez|cayetano")
+                self.assertIn("&copy; 2026 Life on a Margin. All rights reserved.", text)
 
     def test_release_state_matches_the_build_on_the_site(self):
         """The First Trade is released and its build is on the site. The full game
