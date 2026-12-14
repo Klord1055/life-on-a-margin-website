@@ -22,6 +22,8 @@ READING_SOURCES = {
     "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
     "https://www.investor.gov/introduction-investing/investing-basics/glossary/diversification",
 }
+# The developer credit lives on the website repository's GitHub page.
+DEVELOPER_CREDIT = "https://github.com/Klord1055/life-on-a-margin-website"
 # Kilobytes a first visit to the home page may download, game excluded.
 HOME_BUDGET_KB = 320
 # GitHub Pages refuses files of 100 MB or more.
@@ -93,7 +95,7 @@ class SiteSmokeTest(unittest.TestCase):
                     destination = urlsplit(link)
                     if destination.netloc:
                         self.assertEqual(destination.scheme, "https")
-                        self.assertIn(link, READING_SOURCES)
+                        self.assertIn(link, READING_SOURCES | {DEVELOPER_CREDIT})
                         continue
                     self.assertFalse(destination.scheme)
                     if destination.path:
