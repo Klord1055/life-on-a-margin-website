@@ -25,7 +25,7 @@ READING_SOURCES = {
 # The developer credit lives on the website repository's GitHub page.
 DEVELOPER_CREDIT = "https://github.com/Klord1055/life-on-a-margin-website"
 # Kilobytes a first visit to the home page may download, game excluded.
-HOME_BUDGET_KB = 320
+HOME_BUDGET_KB = 540  # includes the six lazy loaded demo screenshots, about 190 KB
 # GitHub Pages refuses files of 100 MB or more.
 GAME_FILE_LIMIT_MB = 95
 
@@ -211,6 +211,18 @@ class SiteSmokeTest(unittest.TestCase):
             for image in page.images:
                 with self.subTest(page=str(path.relative_to(ROOT)), src=image["src"]):
                     self.assertNotRegex(image["src"], r"gameplay/|west-loop-street|market-at-dusk|kiln-street-bakery\.webp")
+
+    def test_home_page_shows_labeled_demo_screenshots(self):
+        """The screenshots section shows six captures from the demo, each labeled as a screenshot."""
+        section = re.search(r'<section class="band" id="screenshots".*?</section>', self.html, re.S)
+        self.assertIsNotNone(section)
+        shots = re.findall(r'<img src="(assets/screenshots/[a-z-]+\.webp)" alt="([^"]+)"', section.group(0))
+        self.assertEqual(6, len(shots))
+        self.assertEqual(6, section.group(0).count('<span class="capture-label">In game screenshot</span>'))
+        for src, alt in shots:
+            with self.subTest(src=src):
+                self.assertTrue((ROOT / src).is_file())
+                self.assertGreater(len(alt), 30)
 
     def test_pages_credit_the_game_not_a_person(self):
         """The developer is credited on GitHub only; site pages carry the game's name."""
