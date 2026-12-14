@@ -23,7 +23,7 @@
     return stage.querySelector(".play-frame");
   }
 
-  start.addEventListener("click", () => {
+  function launch() {
     if (stage.dataset.state !== "idle") return;
     if (!supportsWebGL2()) {
       stage.dataset.state = "unsupported";
@@ -43,18 +43,49 @@
     game.addEventListener("load", () => {
       stage.dataset.state = "running";
       status.textContent = "The First Trade is running. Click the game if the keyboard stops responding.";
-      fullscreen.disabled = false;
       game.focus();
     }, { once: true });
     stage.appendChild(game);
-  });
+  }
 
-  fullscreen.addEventListener("click", () => {
-    const target = frame() || stage;
-    const request = target.requestFullscreen || target.webkitRequestFullscreen;
-    if (request) request.call(target);
-    if (frame()) frame().focus();
-  });
+  start.addEventListener("click", launch);
+
+  // Full screen works before and after Start: it fills the screen with the stage,
+  // which holds the start screen and then the game, and starts the game if needed.
+  const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const canFullscreen = Boolean(stage.requestFullscreen || stage.webkitRequestFullscreen);
+  if (!canFullscreen) {
+    fullscreen.hidden = true;
+  } else {
+    fullscreen.disabled = false;
+    fullscreen.addEventListener("click", () => {
+      if (fullscreenElement()) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        return;
+      }
+      const request = stage.requestFullscreen || stage.webkitRequestFullscreen;
+      let result;
+      try {
+        result = request.call(stage);
+      } catch (error) {
+        result = Promise.reject(error);
+      }
+      Promise.resolve(result).catch(() => {
+        status.textContent = "This browser blocked full screen. Use Open in its own tab, then your browser's full screen key.";
+      });
+      launch();
+    });
+    const changed = () => {
+      const on = fullscreenElement() === stage;
+      stage.classList.toggle("is-fullscreen", on);
+      fullscreen.textContent = on ? "Exit full screen" : "Full screen";
+      if (on) status.textContent = "Full screen. Press Esc to leave.";
+      else if (stage.dataset.state === "running") status.textContent = "The First Trade is running. Click the game if the keyboard stops responding.";
+      if (frame()) frame().focus();
+    };
+    document.addEventListener("fullscreenchange", changed);
+    document.addEventListener("webkitfullscreenchange", changed);
+  }
 
   start.hidden = false;
 })();
