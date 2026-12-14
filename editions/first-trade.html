@@ -2,11 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="See what's planned for The First Trade, the free Life on a Margin browser demo set in Chicago’s West Loop.">
-  <meta name="theme-color" content="#0c1c17">
-  <title>Life on a Margin: The First Trade</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The First Trade | Life on a Margin</title>
+  <meta name="description" content="The First Trade is the free Life on a Margin browser demo set in Chicago's West Loop. Play it now in a desktop browser.">
+  <meta name="theme-color" content="#070c17">
+  <link rel="canonical" href="https://klord1055.github.io/life-on-a-margin-website/editions/first-trade.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Life on a Margin">
+  <meta property="og:title" content="The First Trade | Life on a Margin">
+  <meta property="og:description" content="The First Trade is the free Life on a Margin browser demo set in Chicago's West Loop. Play it now in a desktop browser.">
+  <meta property="og:url" content="https://klord1055.github.io/life-on-a-margin-website/editions/first-trade.html">
+  <meta property="og:image" content="https://klord1055.github.io/life-on-a-margin-website/assets/art/title-screen.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
+  <script src="../site-menu.js" defer></script>
+  <script src="../site-motion.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -16,43 +29,49 @@
         <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span>Life on a Margin</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="../#editions">Compare editions</a>
-        <a href="../#guide">Player guide</a>
-        <a href="../#academy">Academy</a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="../#game">The game</a>
+        <a href="../#editions">Editions</a>
+        <a href="../guide.html">Player guide</a>
+        <a href="../academy.html">Academy</a>
+        <a href="../#updates">Updates</a>
+        <a href="../#faq">FAQ</a>
       </nav>
+      <a class="nav-play" href="../play/">Play free</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
     </div>
   </header>
+
   <main id="main" tabindex="-1">
-    <div class="edition-detail-hero">
-      <div class="frame edition-detail-grid edition-visual-layout">
+    <section class="page-hero" id="top" aria-labelledby="page-title">
+      <div class="frame edition-detail-grid">
         <div class="edition-opening">
           <p class="eyebrow">Free browser demo</p>
-          <h1>Life on a Margin: <em>The First Trade</em></h1>
+          <h1 id="page-title"><span class="h1-kicker">Life on a Margin:</span> The First Trade</h1>
           <p class="edition-lead">Start your financial career in Chicago’s West Loop in this free browser demo.</p>
           <section class="edition-availability" aria-labelledby="availability-title">
             <h2 id="availability-title">Release status</h2>
-            <p class="release-status"><span aria-hidden="true"></span> Not yet released</p>
-            <p>Planned for desktop browsers. Verified play links, browser support and controls will appear here.</p>
-            <a class="button button-secondary" href="../#editions">See release status</a>
+            <p class="release-status is-live"><span aria-hidden="true"></span> Available now</p>
+            <p>Plays in current desktop browsers with a keyboard. No account or download needed.</p>
+            <a class="button button-primary" href="../play/"><span class="play-glyph" aria-hidden="true"></span> Play now</a>
           </section>
         </div>
-        <figure class="edition-capture capture-west-market">
-          <img src="../assets/gameplay/west-market.webp" alt="A suited character outside West Market Station, with a brick bakery and neighboring storefront along the block." width="744" height="314" fetchpriority="high">
-          <figcaption><span class="capture-label">Development gameplay</span><strong>West Market prototype</strong></figcaption>
+        <figure class="shot edition-capture">
+          <div class="shot-frame"><img class="pixel" src="../assets/captures/kiln-street-bakery-interior.webp" alt="Inside Kiln Street Bakery in pixel art. Inez stands behind the bread counter while the player waits in front of it." width="770" height="446" fetchpriority="high"></div>
+          <figcaption><span class="capture-label">In game capture</span><strong>Kiln Street Bakery</strong></figcaption>
         </figure>
       </div>
-    </div>
-    <section class="frame edition-detail-grid edition-detail-info" aria-labelledby="details-title">
+    </section>
+    <section class="band frame edition-detail-grid edition-detail-info" aria-labelledby="details-title">
       <div>
         <h2 id="details-title">Start your first trade</h2>
-        <p>Work through the planned demo milestones at your own pace.</p>
-        <p>Read the <a href="../#first-session">first-session walkthrough</a> or try an exercise in the <a href="../#academy">Financial Academy</a>.</p>
-        <p>See the <a href="../#save-backups">save backup and recovery guide</a> for the development build.</p>
+        <p>Work through the demo at your own pace.</p>
+        <p>Read the <a href="../guide.html#first-session">first session walkthrough</a> or try an exercise in the <a href="../academy.html">Financial Academy</a>.</p>
+        <p>See the <a href="../guide.html#save-backups">save backup and recovery guide</a> to keep your progress safe.</p>
       </div>
       <dl class="guide-list">
         <div>
-          <dt>Planned demo milestones</dt>
+          <dt>What you do in the demo</dt>
           <dd>
             <ul class="demo-milestones">
               <li>Receive pay for a commercial credit case at Mercantile.</li>
@@ -63,22 +82,53 @@
           </dd>
         </div>
         <div>
-          <dt>In development</dt>
-          <dd>Free browser play with no account. The planned save workflow includes progress on your device and an exportable backup.</dd>
-        </div>
-        <div>
-          <dt>Verified internally</dt>
-          <dd>An internal browser build resumed the same universe after a browser restart. Read the <a href="../#updates">save and resume development update</a> for the test scope.</dd>
+          <dt>How it runs</dt>
+          <dd>Free browser play with no account. Progress is saved in the browser you play in.</dd>
         </div>
       </dl>
     </section>
   </main>
+
   <footer class="site-footer">
     <div class="frame">
-      <p class="footer-title">Life on a Margin</p>
-      <p>Created by Klord Fernandez Cayetano.</p>
-      <a href="life-on-a-margin.html">Downloadable game details</a>
-      <a href="../#support">Site help</a>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="../" aria-label="Life on a Margin, home">
+            <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Life on a Margin</span>
+          </a>
+          <p>An open world financial career and life simulation set in Chicago.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-play">
+          <h2 id="footer-play">Play</h2>
+          <ul>
+            <li><a href="../play/">Play The First Trade</a></li>
+            <li><a href="../editions/first-trade.html">Browser demo details</a></li>
+            <li><a href="../editions/life-on-a-margin.html">Full game details</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-learn">
+          <h2 id="footer-learn">Learn</h2>
+          <ul>
+            <li><a href="../guide.html">Player guide</a></li>
+            <li><a href="../guide.html#save-backups">Save backups</a></li>
+            <li><a href="../academy.html">Financial Academy</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-studio">
+          <h2 id="footer-studio">Studio</h2>
+          <ul>
+            <li><a href="../#updates">Development updates</a></li>
+            <li><a href="../#engineering">Engineering notes</a></li>
+            <li><a href="../#fact-sheet">Fact sheet</a></li>
+            <li><a href="../#support">Site help</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Life on a Margin. All rights reserved.</p>
+        <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
     </div>
   </footer>
 </body>

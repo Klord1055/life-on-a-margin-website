@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Player guide | Life on a Margin</title>
+  <meta name="description" content="Controls, your first session in The First Trade, and how to back up, recover and transfer a save.">
+  <meta name="theme-color" content="#070c17">
+  <link rel="canonical" href="https://klord1055.github.io/life-on-a-margin-website/guide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Life on a Margin">
+  <meta property="og:title" content="Player guide | Life on a Margin">
+  <meta property="og:description" content="Controls, your first session in The First Trade, and how to back up, recover and transfer a save.">
+  <meta property="og:url" content="https://klord1055.github.io/life-on-a-margin-website/guide.html">
+  <meta property="og:image" content="https://klord1055.github.io/life-on-a-margin-website/assets/art/title-screen.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="guide-search.js" defer></script>
+  <script src="site-menu.js" defer></script>
+  <script src="site-motion.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="wordmark" href="./" aria-label="Life on a Margin, home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Life on a Margin</span>
+      </a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="./#game">The game</a>
+        <a href="./#editions">Editions</a>
+        <a href="guide.html" aria-current="page">Player guide</a>
+        <a href="academy.html">Academy</a>
+        <a href="./#updates">Updates</a>
+        <a href="./#faq">FAQ</a>
+      </nav>
+      <a class="nav-play" href="play/">Play free</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero" id="top" aria-labelledby="page-title">
+      <div class="frame">
+        <p class="eyebrow">Player guide</p>
+        <h1 id="page-title">Player guide</h1>
+        <p class="lead">Everything you need for your first evening in the West Loop: the controls, your first session in The First Trade, and how to keep your progress safe.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="play/"><span class="play-glyph" aria-hidden="true"></span> Play The First Trade</a>
+          <a class="button button-secondary" href="#first-session">Your first session</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="guide" aria-labelledby="guide-title">
+      <div class="frame guide-inner">
+        <div>
+          <p class="eyebrow">Getting started</p>
+          <h2 id="guide-title">Getting started</h2>
+          <p>The First Trade is free to play in your browser. The full game is in development, and its release details will appear on the <a href="editions/life-on-a-margin.html">downloadable game page</a>.</p>
+          <div class="guide-links">
+            <a class="guide-jump" href="#first-session">Read the first session walkthrough</a>
+            <a class="guide-jump" href="#save-backups">Save backup and recovery guide</a>
+          </div>
+        </div>
+        <div class="guide-topics">
+          <form class="guide-search" role="search" aria-label="Player guide" hidden>
+            <label for="guide-query">Search guide topics</label>
+            <div class="guide-search-controls">
+              <input id="guide-query" type="search" aria-controls="guide-results" placeholder="Try “save” or “Windows”">
+              <button class="button button-secondary" type="reset">Clear</button>
+            </div>
+            <p class="guide-search-status" role="status"></p>
+          </form>
+          <dl class="guide-list" id="guide-results">
+            <div>
+              <dt>Choose an edition</dt>
+              <dd>The First Trade introduces the decisions that connect work, investing and everyday life, and you can play it now in a desktop browser. Life on a Margin is the downloadable game and is being developed for offline play, with Windows as the first target.</dd>
+            </div>
+            <div>
+              <dt>Read the terms of a decision</dt>
+              <dd>In a career assignment, separate the facts provided from the assumptions you need to make. Before placing a trade, compare the size of the position with the cash you have available and ask what would happen if the price moved against you.</dd>
+            </div>
+            <div>
+              <dt>Continue from a save</dt>
+              <dd>Your progress is saved in the browser you play in. Use a backup to recover progress or move it into a compatible build. See the <a href="#save-backups">save backup and recovery guide</a>.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <section class="guide-session" id="first-session" aria-labelledby="first-session-title">
+          <div class="session-overview">
+            <p class="eyebrow">Walkthrough</p>
+            <h2 id="first-session-title">Your first session</h2>
+            <p>The controls and steps for The First Trade.</p>
+            <dl class="session-controls">
+              <div>
+                <dt>Move</dt>
+                <dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrow keys</dd>
+              </div>
+              <div>
+                <dt>Interact</dt>
+                <dd>Press <kbd>E</kbd> near a place or person.</dd>
+              </div>
+              <div>
+                <dt>Run and phone</dt>
+                <dd>Hold <kbd>Shift</kbd> to run. Press <kbd>P</kbd> for your phone.</dd>
+              </div>
+            </dl>
+          </div>
+          <ol class="session-steps">
+            <li>
+              <h3>Create a character</h3>
+              <p>Select an empty save slot, enter a first and last name, choose an appearance and start your career on West Market in the West Loop. Press <kbd>P</kbd> and open <strong>Goals</strong> to see your five milestones. Finish them in any order to win The First Trade.</p>
+            </li>
+            <li>
+              <h3>Get hired at Mercantile Credit</h3>
+              <p>Walk to the Mercantile Credit Office and apply there. Press <kbd>E</kbd> near a place to go in.</p>
+            </li>
+            <li>
+              <h3>Work your first credit case</h3>
+              <p>Complete a commercial credit case and earn your pay. Check the feedback and the pay credited to checking.</p>
+            </li>
+            <li>
+              <h3>Decide what to do with your pay</h3>
+              <p>Move money into savings or pay down loan principal. Check what bills are due first. <a href="academy.html#payday-lesson">Compare saving with paying down a loan</a> in the Academy.</p>
+            </li>
+            <li>
+              <h3>Place your first investment</h3>
+              <p>Open <strong>Market</strong> on your phone, compare price history and place an order you can afford after bills. <a href="academy.html">Practice weighing a purchase</a> in the Academy.</p>
+            </li>
+            <li>
+              <h3>Help Inez at Kiln Street Bakery</h3>
+              <p>Visit Inez at the bakery and choose a supplier order. Your final rating counts your best case score, your savings, your investment and how few days you took.</p>
+            </li>
+            <li>
+              <h3>Save and keep a backup</h3>
+              <p>Use <strong>Save progress</strong> to record your session and <strong>Export save</strong> to keep a separate copy. To resume, choose the same slot and select <strong>Continue from selected slot</strong>.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="guide-session" id="save-backups" aria-labelledby="save-backups-title">
+          <div class="session-overview">
+            <p class="eyebrow">Saves</p>
+            <h2 id="save-backups-title">Back up and recover a save</h2>
+            <p>Browser saves stay in the browser profile you used to play. Clearing site data can remove them, so keep a separate backup file.</p>
+          </div>
+          <ol class="session-steps">
+            <li>
+              <h3>Export a backup</h3>
+              <p>While playing, select <strong>Export save</strong>. In a browser, check your downloads for the <code>.json</code> file. On desktop, choose where to save it. Keep the file somewhere you can find it later.</p>
+            </li>
+            <li>
+              <h3>Try the original slot first</h3>
+              <p>Reopen the same game address in the browser profile you used to play, or open the same desktop installation. Choose your slot and select <strong>Continue from selected slot</strong>. If the newest checkpoint is damaged, the game can restore an earlier valid one when available.</p>
+            </li>
+            <li>
+              <h3>Restore or transfer the backup</h3>
+              <p>In a compatible build, choose an empty slot from the main menu. Select <strong>Import a save into an empty slot</strong> and choose your exported file. Leave the original slot and backup intact until you’ve confirmed the restored progress.</p>
+            </li>
+            <li>
+              <h3>If the browser can’t save</h3>
+              <p>Export before closing or reloading. If the game says another tab has permission to save, back up any progress in each open game tab, then reopen the game in one tab and try again.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="wordmark" href="./" aria-label="Life on a Margin, home">
+            <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Life on a Margin</span>
+          </a>
+          <p>An open world financial career and life simulation set in Chicago.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-play">
+          <h2 id="footer-play">Play</h2>
+          <ul>
+            <li><a href="play/">Play The First Trade</a></li>
+            <li><a href="editions/first-trade.html">Browser demo details</a></li>
+            <li><a href="editions/life-on-a-margin.html">Full game details</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-learn">
+          <h2 id="footer-learn">Learn</h2>
+          <ul>
+            <li><a href="guide.html">Player guide</a></li>
+            <li><a href="guide.html#save-backups">Save backups</a></li>
+            <li><a href="academy.html">Financial Academy</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-studio">
+          <h2 id="footer-studio">Studio</h2>
+          <ul>
+            <li><a href="./#updates">Development updates</a></li>
+            <li><a href="./#engineering">Engineering notes</a></li>
+            <li><a href="./#fact-sheet">Fact sheet</a></li>
+            <li><a href="./#support">Site help</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-base">
+        <p>&copy; 2026 Life on a Margin. All rights reserved.</p>
+        <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
