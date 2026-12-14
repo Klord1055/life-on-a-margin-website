@@ -54,7 +54,7 @@ test("home page leads with the game and a working play button", async ({ page })
   await expect(page.getByRole("heading", { level: 1, name: "Life on a Margin" })).toBeVisible();
   const play = page.getByRole("main").getByRole("link", { name: "Play The First Trade" }).first();
   await expect(play).toBeVisible();
-  await expect(page.getByRole("img", { name: /West Market Station, next to Kiln Street Bakery/ })).toHaveJSProperty("naturalWidth", 1816);
+  await expect(page.getByRole("img", { name: /rainy West Loop street at night/ }).first()).toHaveJSProperty("naturalWidth", 1920);
   await expect(page.getByText(/preview|not the live site/i)).toHaveCount(0);
   await play.click();
   await expect(page).toHaveURL(/\/play\/$/);
@@ -123,13 +123,13 @@ test("release status shows the demo available and the full game in development",
   await expect(page).toHaveURL(/\/play\/$/);
 });
 
-test("the Chicago showcase swaps rendered districts with working keyboard controls", async ({ page }) => {
+test("the West Loop showcase swaps game views with working keyboard controls", async ({ page }) => {
   await page.goto("./#game");
   const controls = page.getByRole("group", { name: "Choose a district view" });
-  const river = controls.getByRole("button", { name: "River District" });
-  const market = controls.getByRole("button", { name: "West Market" });
-  const riverView = page.locator("#river-district-view");
-  const marketView = page.locator("#west-market-view");
+  const river = controls.getByRole("button", { name: "Above the L" });
+  const market = controls.getByRole("button", { name: "From the loft" });
+  const riverView = page.locator("#above-the-l-view");
+  const marketView = page.locator("#loft-window-view");
   await expect(river).toHaveAttribute("aria-pressed", "true");
   await expect(marketView).toBeHidden();
   await market.focus();
@@ -144,7 +144,7 @@ test("the Chicago showcase swaps rendered districts with working keyboard contro
 
 for (const edition of [
   { path: "./editions/first-trade.html", title: "The First Trade | Life on a Margin", heading: "Life on a Margin: The First Trade", status: "Available now", capture: "In game capture" },
-  { path: "./editions/life-on-a-margin.html", title: "Life on a Margin: the full game", heading: "Life on a Margin", status: "In development", capture: "Original concept art" }
+  { path: "./editions/life-on-a-margin.html", title: "Life on a Margin: the full game", heading: "Life on a Margin", status: "In development", capture: "Game screen art" }
 ]) {
   test(`${edition.heading} page shows status and links to the guide`, async ({ page }) => {
     await page.goto(edition.path);

@@ -119,7 +119,7 @@ table { border-collapse: collapse; width: 100%; }
 /* Hero: full bleed street at blue hour. */
 .hero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: max(600px, min(100svh - var(--nav-h), 940px)); padding: 72px 0 clamp(56px, 8vw, 104px); overflow: hidden; background: var(--ink); }
 .hero-media { position: absolute; inset: 0; z-index: -2; margin: 0; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 62%; transform-origin: 50% 70%; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; transform-origin: 50% 70%; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
   linear-gradient(180deg, rgba(7, 12, 23, .55) 0%, rgba(7, 12, 23, .08) 22%, rgba(7, 12, 23, .1) 44%, rgba(7, 12, 23, .84) 78%, var(--night) 100%),
   linear-gradient(90deg, rgba(7, 12, 23, .78) 0%, rgba(7, 12, 23, .5) 38%, rgba(7, 12, 23, .08) 68%, transparent 100%),

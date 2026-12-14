@@ -16,7 +16,8 @@ Life on a Margin is an open world financial career and life simulation in develo
 - `guide.html`: the player guide, with topic search, the first session walkthrough and save backups.
 - `academy.html`: the Financial Academy, with three fictional worked examples and a bulk purchase calculator that works in whole cents.
 - `editions/`: one page per edition.
-- `assets/captures/` and `assets/gameplay/`: in game captures. Concept art is labeled as concept art wherever it appears.
+- `assets/captures/`: in game captures from the playable build.
+- `assets/art/`: original pixel art drawn for the game's title, menu, character creator and start screens, labeled "Game screen art" wherever it appears.
 - `assets/fonts/`: self hosted fonts under the SIL Open Font License (Big Shoulders Display, Inter, Pixelify Sans).
 
 Old links to `#guide`, `#first-session`, `#save-backups`, `#academy`, `#payday-lesson` and `#supplier-lesson` on the home page forward to the new pages.

@@ -196,12 +196,19 @@ class SiteSmokeTest(unittest.TestCase):
                 self.assertEqual(page.details, page.summaries)
         self.assertGreater(self.page.details, 0)
 
-    def test_captures_and_concept_art_are_labeled(self):
-        self.assertIn("Original concept art", self.html)
+    def test_captures_and_screen_art_are_labeled(self):
+        self.assertIn("Game screen art", self.html)
         for path in (ROOT / "index.html", ROOT / "editions/first-trade.html"):
             with self.subTest(page=path.name):
                 self.assertIn("In game capture", self.copy[path])
-                self.assertTrue(any("gameplay/" in image["src"] or "captures/" in image["src"] for image in self.pages[path].images))
+                self.assertTrue(any("captures/" in image["src"] for image in self.pages[path].images))
+
+    def test_no_retired_images_are_used(self):
+        """The old street captures, district captures and concept painting were replaced."""
+        for path, page in self.pages.items():
+            for image in page.images:
+                with self.subTest(page=str(path.relative_to(ROOT)), src=image["src"]):
+                    self.assertNotRegex(image["src"], r"gameplay/|west-loop-street|market-at-dusk|kiln-street-bakery\.webp")
 
     def test_release_state_matches_the_build_on_the_site(self):
         """The First Trade is released and its build is on the site. The full game
