@@ -19,19 +19,39 @@
     const targets = document.querySelectorAll(
       ".section-intro, .moment, .play-cta, .edition, .compare, .player-paths a, .guide-list > div, .session-steps li, .academy-grid article, .academy-payday, .academy-supplier, .update-list li, .support-grid article, .questions details, .facts, .play-grid article, .edition-detail-info > *"
     );
+    const pending = new Set();
+    const show = (target) => {
+      target.classList.add("is-visible");
+      reveal.unobserve(target);
+      pending.delete(target);
+    };
     const reveal = new IntersectionObserver((entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          reveal.unobserve(entry.target);
-        }
+        if (entry.isIntersecting) show(entry.target);
       }
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
     for (const target of targets) {
       if (target.getBoundingClientRect().top < window.innerHeight) continue;
       target.classList.add("reveal");
+      pending.add(target);
       reveal.observe(target);
     }
+    // A fast scroll or a jump to an anchor can carry a section past the viewport
+    // between two frames, so the observer never sees it. Show anything that has
+    // reached or passed the bottom of the screen once the scroll settles.
+    let sweepQueued = false;
+    const sweep = () => {
+      sweepQueued = false;
+      for (const target of pending) {
+        if (target.getBoundingClientRect().top < window.innerHeight) show(target);
+      }
+    };
+    window.addEventListener("scroll", () => {
+      if (pending.size && !sweepQueued) {
+        sweepQueued = true;
+        window.setTimeout(() => window.requestAnimationFrame(sweep), 120);
+      }
+    }, { passive: true });
     document.documentElement.classList.add("motion");
 
     const hero = document.querySelector(".hero");

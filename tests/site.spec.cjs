@@ -310,12 +310,21 @@ test.describe("reduced motion", () => {
   });
 });
 
+test("jumping straight to the bottom still shows every section", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.locator(".reveal:not(.is-visible)").count(), {
+    message: "sections skipped by a jump must still appear",
+    timeout: 5000,
+  }).toBe(0);
+});
+
 test("scrolling the home page reveals every section", async ({ page }) => {
   await page.goto("./");
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < height; y += 500) {
     await page.evaluate((top) => window.scrollTo(0, top), y);
-    await page.waitForTimeout(60);
+    await page.waitForTimeout(80);
   }
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(1200);
