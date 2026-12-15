@@ -300,3 +300,35 @@ globalThis.LifeOnAMarginCheckpoints = Object.freeze({
 		};
 	},
 });
+
+// Keyboard focus at startup. The export no longer focuses the game canvas itself, because a game frame on another
+// site (such as itch.io) is not allowed to take focus before the player clicks, and the browser logs that as an error.
+// On our own page, or in a frame from the same site, focus the canvas as the engine used to, so keys work at once.
+// In a frame from another site, the player's first click focuses it.
+(() => {
+	let framedElsewhere = false;
+	try {
+		framedElsewhere = globalThis.top !== globalThis.self && globalThis.frameElement === null;
+	} catch (_) {
+		framedElsewhere = true;
+	}
+	if (framedElsewhere || typeof document === "undefined") {
+		return;
+	}
+	const focusCanvas = () => {
+		const canvas = document.getElementById("canvas");
+		if (!canvas) {
+			return;
+		}
+		// The engine makes the canvas focusable only later, during start up; a canvas without tabindex ignores focus().
+		if (!canvas.hasAttribute("tabindex")) {
+			canvas.tabIndex = 0;
+		}
+		canvas.focus();
+	};
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", focusCanvas, {once: true});
+	} else {
+		focusCanvas();
+	}
+})();
