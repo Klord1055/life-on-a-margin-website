@@ -247,7 +247,26 @@ globalThis.LifeOnAMarginCheckpoints = Object.freeze({
 						finish({ok: false, error: "The selected file could not be read."});
 					}
 				};
-				form.append(heading, input, cancel);
+				// Dressed like the game's own dialogs: navy panel, warm heading, rounded buttons.
+				const look = document.createElement("style");
+				look.textContent = `
+					#life-on-a-margin-file-picker { background: #0d1424; color: #dfe6ee; border: 2px solid #2f5d9b;
+						border-radius: 14px; padding: 22px 24px; max-width: min(420px, calc(100vw - 32px));
+						font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 12px 40px #000a; }
+					#life-on-a-margin-file-picker::backdrop { background: #03060dcc; }
+					#life-on-a-margin-file-picker h2 { margin: 0 0 6px; font-size: 20px; color: #fff3db; font-weight: 600; }
+					#life-on-a-margin-file-picker p { margin: 0 0 16px; color: #9fb0c2; font-size: 14px; }
+					#life-on-a-margin-file-picker input { display: block; width: 100%; margin: 0 0 16px; color: #c8d2da; }
+					#life-on-a-margin-file-picker input::file-selector-button, #life-on-a-margin-file-picker button {
+						background: #1b2a44; color: #f8e6c3; border: 1px solid #4a6ea8; border-radius: 8px;
+						padding: 10px 16px; font: inherit; cursor: pointer; margin-right: 12px; min-height: 44px; }
+					#life-on-a-margin-file-picker button:hover, #life-on-a-margin-file-picker input::file-selector-button:hover {
+						background: #243a5e; }
+				`;
+				dialog.id = "life-on-a-margin-file-picker";
+				const note = document.createElement("p");
+				note.textContent = "Pick a .json save you exported from this game. It loads into the empty slot you chose.";
+				form.append(look, heading, note, input, cancel);
 				dialog.append(form);
 				document.body.append(dialog);
 				if (typeof dialog.showModal !== "function") {
