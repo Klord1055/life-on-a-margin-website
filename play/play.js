@@ -23,6 +23,42 @@
     return stage.querySelector(".play-frame");
   }
 
+  // Puts the keyboard on the game itself, so the arrow keys and E work without a click.
+  // Focusing the iframe alone leaves focus on the game page's body, and the engine
+  // listens for keys on its canvas. Returns true once the canvas has focus.
+  function focusGame() {
+    const game = frame();
+    if (!game) return false;
+    game.focus({ preventScroll: true });
+    try {
+      const canvas = game.contentDocument && game.contentDocument.querySelector("canvas");
+      if (!canvas) return false;
+      if (!canvas.hasAttribute("tabindex")) canvas.setAttribute("tabindex", "-1");
+      canvas.focus({ preventScroll: true });
+      return game.contentDocument.activeElement === canvas;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // The canvas appears and the engine starts a few seconds after the iframe loads.
+  // Keep focus on it while it starts, and stop if the player moves focus elsewhere
+  // on this page, for example to the Full screen button.
+  function holdFocusWhileLoading(game) {
+    const started = Date.now();
+    const timer = window.setInterval(() => {
+      const away = document.activeElement !== game && document.activeElement !== document.body;
+      let booted = false;
+      try {
+        booted = !game.contentDocument.getElementById("status");
+      } catch (error) {
+        booted = true;
+      }
+      const focused = away ? false : focusGame();
+      if (away || (booted && focused) || Date.now() - started > 90000) window.clearInterval(timer);
+    }, 250);
+  }
+
   const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
   // Says how to leave full screen whenever the stage fills the screen, even if the game finishes loading after.
   const runningMessage = () => fullscreenElement() === stage
@@ -57,7 +93,8 @@
     game.addEventListener("load", () => {
       stage.dataset.state = "running";
       status.textContent = runningMessage();
-      game.focus();
+      focusGame();
+      holdFocusWhileLoading(game);
     }, { once: true });
     stage.appendChild(game);
   }
@@ -93,7 +130,7 @@
       stage.classList.toggle("is-fullscreen", on);
       fullscreen.textContent = on ? "Exit full screen" : "Full screen";
       if (on || stage.dataset.state === "running") status.textContent = runningMessage();
-      if (frame()) frame().focus();
+      focusGame();
     };
     document.addEventListener("fullscreenchange", changed);
     document.addEventListener("webkitfullscreenchange", changed);
