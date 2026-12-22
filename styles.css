@@ -420,7 +420,7 @@ details > p { color: var(--mist); }
 .footer-col a:hover { color: var(--paper); }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: clamp(40px, 6vw, 64px); padding-top: 24px; border-top: 1px solid var(--line); font-size: .86rem; }
 .footer-base p { margin: 0; }
-.footer-base a { color: var(--mist); }
+.footer-base a { display: inline-flex; align-items: center; min-height: 24px; color: var(--mist); }
 
 /* Responsive */
 @media (max-width: 1000px) {
@@ -474,8 +474,12 @@ details > p { color: var(--mist); }
   .compare-table td::before { content: attr(data-label); display: block; font: 500 .7rem/1.4 var(--pixel); letter-spacing: .08em; text-transform: uppercase; color: var(--sodium); }
 }
 @media (max-width: 400px) {
+  /* Keeps the logo, Play free and Menu on one header row on 360px phones. */
+  .header-inner { gap: 8px; }
+  .wordmark { gap: 8px; }
   .wordmark > span:last-child { font-size: 1.05rem; }
   .nav-play { padding: 8px 12px; font-size: .82rem; }
+  .menu-toggle { padding-inline: 12px; }
 }
 
 /* Motion. Only runs when the visitor allows motion and JavaScript has started,
