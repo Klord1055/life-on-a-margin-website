@@ -41,9 +41,13 @@
     }
     stage.dataset.state = "loading";
     status.textContent = "Loading The First Trade.";
-    // On a phone the stage grows to the screen height, so bring all of it into view.
-    if (window.matchMedia("(pointer: coarse), (max-width: 640px)").matches && !fullscreenElement()) {
-      stage.scrollIntoView({ block: "start" });
+    // Bring the whole stage into view below the header. On a phone it grows to the screen
+    // height, and on a laptop the Start button sits low enough that the game would open
+    // partly below the fold.
+    if (!fullscreenElement()) {
+      const box = stage.getBoundingClientRect();
+      const coarse = window.matchMedia("(pointer: coarse), (max-width: 640px)").matches;
+      if (coarse || box.top < 0 || box.bottom > window.innerHeight) stage.scrollIntoView({ block: "start" });
     }
     const game = document.createElement("iframe");
     game.className = "play-frame";
