@@ -489,6 +489,17 @@ details > p { color: var(--mist); }
 @media (pointer: coarse), (max-width: 640px) {
   .play-stage:not(.is-fullscreen)[data-state="loading"], .play-stage:not(.is-fullscreen)[data-state="running"] { aspect-ratio: auto; height: calc(100svh - var(--nav-h) - 32px); min-height: 300px; border-radius: 14px; }
 }
+/* Laptops and desktops: the 16:9 stage is never taller than the window below the header,
+   so the bottom of the game is never cut off on a short laptop window. It narrows and
+   centres instead, and never drops below 480px wide. Full screen still fills the screen. */
+@media (min-width: 641px) and (pointer: fine) {
+  .play-stage {
+    width: min(100%, max(480px, (100vh - var(--nav-h) - 32px) * 16 / 9));
+    width: min(100%, max(480px, (100svh - var(--nav-h) - 32px) * 16 / 9));
+    margin-inline: auto;
+  }
+  .play-stage.is-fullscreen { width: 100%; }
+}
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
   .motion .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform 1s var(--ease); }
