@@ -40,3 +40,10 @@ npm test
 The smoke tests check every link, the release state, the size of the game build (under 95 MB, no source files) and the home page weight. The browser suite runs at desktop, tablet and narrow phone sizes. It covers navigation, the phone menu, editions, FAQ, guide search, the Academy calculator, old link forwarding, pages without JavaScript, reduced motion, page width, axe accessibility scans and a play test that starts the demo, holds the movement keys and measures load time and frame rate.
 
 Set `WEBSITE_URL` to the deployed address to run the browser suite against the live site.
+
+## Project record
+
+- Updated: Jan. 1, 2027
+- Live site: https://klord1055.github.io/life-on-a-margin-website/
+- LinkedIn: Life on a Margin – Financial Simulation RPG (Nov 2026 – Present), lively street screenshot as the only project picture, verified Jan. 1, 2027.
+- Duplicates check Jan. 1, 2027: single LinkedIn project entry; this repository is the newest public website record (game source remains private).
